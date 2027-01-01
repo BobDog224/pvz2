@@ -33,14 +33,14 @@ GitHub 普通仓库单文件限制 100 MB、Release 单资产限制 2 GB，2.5 G
 
 - Release 页面：<https://github.com/BobDog224/pvz2/releases/tag/v4.3.42-offline-v2>
 
-- Release **v4.3.42-offline-v2** 中提供分卷与校验文件（GitHub 上传长连接偶发停滞，故 2.5 GB 拆为 1 个大卷 + 8 个小卷；单卷均 <2 GB）：
-  - `pvz2_4.3.42_offline.apk.part1`（1,254,617,553 字节）— SHA-256 `d039f24fc1f0722f0eb1184444e6c20016263bad52eaa7db404c58218d160684`
-  - `pvz2_4.3.42_offline.apk.part2.001` … `pvz2_4.3.42_offline.apk.part2.008`（各 156,827,194 字节，末卷 156,827,195 字节）— 各卷 SHA-256 见 `docs/SHA256SUMS.txt`（Release 同名附件）
+- Release **v4.3.42-offline-v2** 中提供两卷分卷（各 1,254,617,553 字节）与校验文件：
+  - `pvz2_4.3.42_offline.apk.part1` — SHA-256 `d039f24fc1f0722f0eb1184444e6c20016263bad52eaa7db404c58218d160684`
+  - `pvz2_4.3.42_offline.apk.part2` — SHA-256 `05a3005430b51476fcb13cb67853b9a735dae68133683c7866521ac962b6176b`
   - `SHA256SUMS.txt`、`pvz2_4.3.42_offline_README_zh.txt`（同 `docs/交付说明.txt`）
-- 下载全部分卷后合并（顺序：`part1` → `part2.001` → … → `part2.008`）：
-  - Windows：`copy /b pvz2_4.3.42_offline.apk.part1 + pvz2_4.3.42_offline.apk.part2.001 + pvz2_4.3.42_offline.apk.part2.002 + pvz2_4.3.42_offline.apk.part2.003 + pvz2_4.3.42_offline.apk.part2.004 + pvz2_4.3.42_offline.apk.part2.005 + pvz2_4.3.42_offline.apk.part2.006 + pvz2_4.3.42_offline.apk.part2.007 + pvz2_4.3.42_offline.apk.part2.008 pvz2_4.3.42_offline.apk`
-  - Linux/macOS：`cat pvz2_4.3.42_offline.apk.part1 pvz2_4.3.42_offline.apk.part2.00* > pvz2_4.3.42_offline.apk`
-  - 合并后必须校验完整 APK SHA-256 `C21B974542B9EF5FFC9FE53276E6B180966C008FCB090891ABF6E3513E724447`（大小 2,509,235,106 字节）；各分卷可先用 `docs/SHA256SUMS.txt` 核对；
+- 下载两卷后合并：
+  - Windows：`copy /b pvz2_4.3.42_offline.apk.part1 + pvz2_4.3.42_offline.apk.part2 pvz2_4.3.42_offline.apk`
+  - Linux/macOS：`cat pvz2_4.3.42_offline.apk.part* > pvz2_4.3.42_offline.apk`
+  - 合并后必须校验完整 APK SHA-256 `C21B974542B9EF5FFC9FE53276E6B180966C008FCB090891ABF6E3513E724447`（大小 2,509,235,106 字节）；
 - 若 Release 资产不可用或下载受限，请在本地按 `docs/交付说明.txt` 从工作区 `out/` 获取。
 
 ## 已实现功能
