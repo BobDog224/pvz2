@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<twofflinepay> 
+  <!-- 基础配置， 每个渠道copy一份，当前仅作为示例使用-->  
+  <base> 
+    <TwAppId>109</TwAppId>  
+    <splashTwScreen>true</splashTwScreen>  
+    <splashChannelScreen>true</splashChannelScreen>  
+    <TwAppKey>b0b29851-b8a1-4df5-abcb-a8ea158bea20</TwAppKey>  
+    <SDKVERSION>2.0.0</SDKVERSION>  
+    <spName>拓维信息系统股份有限公司</spName>  
+    <telephone>4008932088</telephone>  
+    <DeclareMsg>本游戏版权归拓维信息系统股份有限公司所有，游戏中的文字、图片等内容均为游戏版权所有者的个人态度或立场。</DeclareMsg>  
+    <channelClass>com.talkweb.twOfflineSdk.BaseProxy</channelClass>  
+    <!-- 僵尸防作弊测试环境值为true 反之为false -->  
+    <testhj>false</testhj>  
+    <debug>false</debug>  
+    <watermark>true</watermark>  
+    <authLoginKey>on9JBgjBXsKk/WoiuCthhk/9hiMuvFBXQlukDSG4LwJJHkYrg1H25XslGaWe34GDiWOxwyBOzPH3IxFP0NjiFRL+WVWy/zHenJiY8pz1nnIlkmI+ahJ78Bi/l2C2/yTU4bu7C9DROKSioTu0cz+/tpUIRGr85xA5LxD1PNYyzJVujHlBa8EtQbKX1jJjm8AJG4/aJZu7lDP862csVUicpWeU2Dng/bK3cYiiULAVew+iNKx6pPlwbQuT66pazyPXheXmiaM8mh6AP2HZBrcaj5t0eVisne3P/8WNLNL0o9HFeMO/WyiNgg==</authLoginKey> 
+  </base>  
+  <channel> 
+    <channelId>208</channelId>  
+    <channelSpell>tuowei</channelSpell>  
+    <channelSdkVersion>dj2.0-4.0.1</channelSdkVersion>  
+    <channelId>208</channelId>
+  </channel> 
+</twofflinepay>

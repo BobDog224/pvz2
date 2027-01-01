@@ -1,0 +1,5407 @@
+--- a/AndroidManifest.xml
++++ b/AndroidManifest.xml
+@@ -1,198 +1,26 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="23" android:compileSdkVersionCodename="6.0-2438415" android:installLocation="auto" package="com.popcap.pvz2cthdbk" platformBuildVersionCode="34" platformBuildVersionName="14">
+-    <uses-feature android:name="android.hardware.wifi"/>
+     <uses-feature android:glEsVersion="0x20000"/>
+-    <uses-feature android:name="android.hardware.telephony" android:required="false"/>
+-    <uses-permission android:name="android.permission.READ_PRIVILEGED_PHONE_STATE"/>
+-    <uses-permission android:name="android.permission.READ_PRIVILEGED_PHONE_STATE"/>
+-    <uses-permission android:name="com.android.vending.BILLING"/>
+     <uses-permission android:name="android.permission.WAKE_LOCK"/>
+-    <uses-permission android:name="android.permission.READ_LOGS"/>
+-    <uses-permission android:name="Android.permission.CHANGE_CONFIGURATION"/>
+-    <uses-permission android:name="android.permission.RESTART_PACKAGES"/>
+-    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
++    <uses-permission android:name="android.permission.VIBRATE"/>
+     <uses-permission android:name="android.permission.GET_TASKS"/>
+-    <uses-permission android:name="android.permission.ACCESS_DOWNLOAD_MANAGER"/>
++    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
++    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
++    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
++    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+-    <uses-permission android:name="android.permission.MANAGE_ACCOUNTS"/>
+-    <uses-permission android:name="android.permission.GET_ACCOUNTS"/>
+-    <uses-permission android:name="android.permission.BLUETOOTH"/>
+-    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"/>
+-    <permission android:name="com.popcap.pvz2cthdbk.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" android:protectionLevel="signature"/>
+-    <uses-permission android:name="com.popcap.pvz2cthddev.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
+-    <application android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:extractNativeLibs="true" android:hardwareAccelerated="true" android:icon="@drawable/ic_launcher" android:label="@string/app_name" android:name="com.talkweb.securitypay.TwApplication" android:resizeableActivity="true" android:usesCleartextTraffic="true" requestLegacyExternalStorage="true">
+-        <meta-data android:name="EnableBugly" android:value="true"/>
+-        <meta-data android:name="EnableBuglyLog" android:value="false"/>
+-        <meta-data android:name="BuglyAppId" android:value="cbf7c607a5"/>
+-        <meta-data android:name="EnableTencentBugly" android:value="true"/>
+-        <meta-data android:name="EnableTencentBuglyLog" android:value="false"/>
+-        <meta-data android:name="TencentBuglyAppId" android:value="900019691"/>
+-        <activity android:configChanges="keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|layoutDirection|fontScale" android:exported="true" android:label="@string/app_label" android:launchMode="singleTask" android:name="com.popcap.pvz2cthddev.SexyAppActivity" android:screenOrientation="sensorLandscape" android:theme="@style/Theme.SexyApp" android:windowSoftInputMode="stateAlwaysHidden">
+-            <intent-filter>
+-                <action android:name="android.intent.action.VIEW"/>
+-                <data android:scheme="com.sexyactioncool.bejeweledblitz"/>
+-                <category android:name="android.intent.category.DEFAULT"/>
+-                <category android:name="android.intent.category.BROWSABLE"/>
+-            </intent-filter>
+-        </activity>
++    <application android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:extractNativeLibs="true" android:hardwareAccelerated="true" android:icon="@drawable/ic_launcher" android:label="@string/app_name" android:name="com.talkweb.securitypay.TwApplication" android:resizeableActivity="true" android:usesCleartextTraffic="false" requestLegacyExternalStorage="true">
++        <meta-data android:name="android.max_aspect" android:value="2.1"/>
++        <activity android:configChanges="keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|layoutDirection|fontScale" android:exported="true" android:label="@string/app_label" android:launchMode="singleTask" android:name="com.popcap.pvz2cthddev.SexyAppActivity" android:screenOrientation="sensorLandscape" android:theme="@style/Theme.SexyApp" android:windowSoftInputMode="stateAlwaysHidden"/>
+         <activity android:excludeFromRecents="true" android:exported="false" android:name="com.popcap.pvz2cthddev.SoRestartActivity" android:process=":so_restart" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+-        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenSize" android:exported="false" android:name="com.popcap.pvz2cthddev.CrashHandler" android:process=":CrashHandler" android:stateNotNeeded="true"/>
+-        <meta-data android:name="android.max_aspect" android:value="2.1"/>
+-        <meta-data android:name="Mob-AppKey" android:value="m33e67548cccd4"/>
+-        <meta-data android:name="Mob-AppSecret" android:value="4d21546959eb2d4be5c54aa6a14bbb08"/>
+-        <provider android:authorities="com.popcap.pvz2cthdbk.cn.sharesdk.ShareSDKFileProvider" android:exported="false" android:grantUriPermissions="true" android:name="cn.sharesdk.framework.utils.ShareSDKFileProvider"/>
+-        <provider android:authorities="com.popcap.pvz2cthdbk.com.mob.MobProvider" android:exported="false" android:multiprocess="true" android:name="com.mob.MobProvider"/>
+-        <activity android:configChanges="keyboardHidden|orientation|screenSize" android:exported="true" android:name="com.mob.tools.MobUIShell" android:theme="@android:style/Theme.Translucent.NoTitleBar" android:windowSoftInputMode="stateHidden|adjustResize"/>
+-        <activity android:exported="true" android:launchMode="singleTask" android:name="cn.sharesdk.tencent.qq.ReceiveActivity" android:noHistory="true">
+-            <intent-filter>
+-                <data android:scheme="tencent1105136054"/>
+-                <action android:name="android.intent.action.VIEW"/>
+-                <category android:name="android.intent.category.DEFAULT"/>
+-                <category android:name="android.intent.category.BROWSABLE"/>
+-            </intent-filter>
+-        </activity>
+-        <activity android:configChanges="keyboardHidden|orientation|screenSize" android:exported="false" android:name="cn.sharesdk.wechat.utils.WechatHandlerActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+-        <activity-alias android:exported="true" android:name="com.popcap.pvz2cthdbk.wxapi.WXEntryActivity" android:targetActivity="cn.sharesdk.wechat.utils.WechatHandlerActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+-        <activity android:configChanges="keyboardHidden|orientation|screenSize" android:exported="true" android:name="cn.sharesdk.douyin.bdopen.DouYinHandlerActivity"/>
+-        <activity-alias android:exported="true" android:name="com.popcap.pvz2cthdbk.bdopen.BdEntryActivity" android:targetActivity="cn.sharesdk.douyin.bdopen.DouYinHandlerActivity"/>
+-        <activity android:configChanges="orientation|screenSize" android:exported="false" android:name="com.sina.weibo.sdk.web.WebActivity" android:windowSoftInputMode="adjustResize"/>
+-        <activity android:configChanges="keyboardHidden|orientation|screenSize" android:exported="true" android:launchMode="singleTask" android:name="com.sina.weibo.sdk.share.ShareTransActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar">
+-            <intent-filter>
+-                <action android:name="com.sina.weibo.sdk.action.ACTION_SDK_REQ_ACTIVITY"/>
+-                <category android:name="android.intent.category.DEFAULT"/>
+-            </intent-filter>
+-        </activity>
+-        <provider android:authorities="com.popcap.pvz2cthdbk.androidx-startup" android:exported="false" android:name="androidx.startup.InitializationProvider">
+-            <meta-data android:name="androidx.emoji2.text.EmojiCompatInitializer" android:value="androidx.startup"/>
+-            <meta-data android:name="androidx.lifecycle.ProcessLifecycleInitializer" android:value="androidx.startup"/>
+-        </provider>
+-        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize" android:exported="false" android:multiprocess="true" android:name="com.qq.e.ads.PortraitADActivity" android:screenOrientation="portrait" android:theme="@android:style/Theme.Light.NoTitleBar"/>
+-        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize" android:exported="false" android:multiprocess="true" android:name="com.qq.e.ads.LandscapeADActivity" android:screenOrientation="sensorLandscape" android:theme="@android:style/Theme.Light.NoTitleBar"/>
+-        <service android:exported="false" android:multiprocess="true" android:name="com.qq.e.comm.DownloadService"/>
+-        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize" android:exported="false" android:multiprocess="true" android:name="com.qq.e.ads.ADActivity"/>
+-        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenSize" android:exported="false" android:multiprocess="true" android:name="com.qq.e.ads.RewardvideoPortraitADActivity" android:theme="@android:style/Theme.Light.NoTitleBar">
+-            <meta-data android:name="android.notch_support" android:value="true"/>
+-        </activity>
+-        <activity android:configChanges="keyboard|keyboardHidden|orientation|screenSize" android:exported="false" android:multiprocess="true" android:name="com.qq.e.ads.RewardvideoLandscapeADActivity" android:screenOrientation="landscape" android:theme="@android:style/Theme.Light.NoTitleBar">
+-            <meta-data android:name="android.notch_support" android:value="true"/>
+-        </activity>
+-        <activity android:exported="false" android:multiprocess="true" android:name="com.qq.e.ads.DialogActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen"/>
+-        <activity android:configChanges="keyboardHidden|navigation|orientation|screenSize" android:name="com.tw.pay.sdk.wxpay.HeePayActivity" android:screenOrientation="behind" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+-        <activity android:configChanges="keyboardHidden|navigation|orientation" android:exported="false" android:name="com.alipay.sdk.auth.AuthActivity" android:screenOrientation="behind"/>
+-        <activity android:configChanges="keyboardHidden|orientation|screenSize" android:launchMode="singleTask" android:name="com.tw.gamesdk.GameActivity" android:theme="@style/Theme.AppCompat.Light.DarkActionBar"/>
+-        <activity android:configChanges="keyboardHidden|orientation|screenSize" android:launchMode="singleTask" android:name="com.tw.pay.sdk.ui.TwSdkInitActivity" android:theme="@android:style/Theme.NoTitleBar.Fullscreen"/>
+-        <activity android:configChanges="keyboardHidden|orientation|screenSize" android:launchMode="singleTask" android:name="com.tw.pay.sdk.ui.WebActivity" android:theme="@android:style/Theme.NoTitleBar" android:windowSoftInputMode="stateHidden|adjustResize"/>
+-        <activity android:configChanges="keyboardHidden|orientation|screenSize" android:launchMode="singleTask" android:name="com.tw.pay.sdk.ui.TwSdkLoginActivity" android:theme="@android:style/Theme.Translucent" android:windowSoftInputMode="adjustResize"/>
+-        <activity android:exported="true" android:label="@string/app_name" android:launchMode="singleTask" android:name="com.popcap.pvz2cthdbk.wxapi.WXPayEntryActivity" android:taskAffinity="com.popcap.pvz2cthdbk" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+-        <activity android:configChanges="keyboardHidden|orientation|screenSize" android:name="com.tw.pay.sdk.ui.CustomerServiceWebActivity" android:screenOrientation="portrait" android:theme="@android:style/Theme.NoTitleBar" android:windowSoftInputMode="stateHidden|adjustResize"/>
+-        <activity android:configChanges="keyboardHidden|orientation|screenSize" android:exported="false" android:launchMode="singleTop" android:name="com.mobile.auth.gatewayauth.LoginAuthActivity" android:theme="@style/authsdk_activity_dialog"/>
+-        <activity android:configChanges="keyboardHidden|orientation|screenSize" android:exported="false" android:launchMode="singleTop" android:name="com.mobile.auth.gatewayauth.PrivacyDialogActivity" android:theme="@style/authsdk_activity_dialog"/>
+-        <activity android:configChanges="keyboardHidden|orientation|screenSize" android:exported="false" android:launchMode="singleTop" android:name="com.mobile.auth.gatewayauth.activity.AuthWebVeiwActivity"/>
+-        <meta-data android:name="hume_convert.AppConvert.sdk.version" android:value="2.0.4"/>
+-        <activity android:exported="true" android:name="com.bytedance.ads.convert.BDBridgeActivity" android:theme="@style/BDConvertTranslucentTheme"/>
+-        <activity android:configChanges="keyboardHidden|navigation|orientation|screenSize" android:exported="false" android:name="com.bytedance.ttgame.tob.packer.datalink.StubActivity$Activity" android:windowSoftInputMode="stateHidden|adjustResize"/>
+-        <activity android:configChanges="keyboardHidden|navigation|orientation|screenSize" android:exported="false" android:name="com.bytedance.ttgame.tob.packer.datalink.StubActivity$Activity_T" android:theme="@android:style/Theme.Translucent" android:windowSoftInputMode="stateHidden|adjustResize"/>
+-        <activity android:configChanges="keyboardHidden|navigation|orientation|screenSize" android:exported="false" android:name="com.bytedance.ttgame.tob.packer.datalink.StubActivity$AppCompat" android:windowSoftInputMode="stateHidden|adjustResize"/>
+-        <activity android:configChanges="keyboardHidden|navigation|orientation|screenSize" android:exported="false" android:name="com.bytedance.ttgame.tob.packer.datalink.StubActivity$AppCompat_T" android:theme="@android:style/Theme.Translucent" android:windowSoftInputMode="stateHidden|adjustResize"/>
+-        <activity android:configChanges="keyboardHidden|navigation|orientation|screenLayout|screenSize" android:exported="false" android:launchMode="singleInstance" android:name="com.bytedance.ttgame.tob.packer.datalink.StubActivity$AppCompat_T_SingleInstanceActivity" android:theme="@android:style/Theme.Translucent" android:windowSoftInputMode="stateHidden|adjustResize"/>
+-        <activity android:configChanges="keyboardHidden|navigation|orientation|screenSize" android:exported="false" android:launchMode="singleTask" android:name="com.bytedance.ttgame.tob.packer.datalink.StubActivity$AppCompat_T_SingleTaskActivity" android:theme="@android:style/Theme.Translucent" android:windowSoftInputMode="stateHidden|adjustResize"/>
+-        <activity android:configChanges="keyboardHidden|navigation|orientation|screenSize" android:exported="false" android:launchMode="singleTop" android:name="com.bytedance.ttgame.tob.packer.datalink.StubActivity$AppCompat_T_SingleTopActivity" android:theme="@android:style/Theme.Translucent" android:windowSoftInputMode="stateHidden|adjustResize"/>
+-        <meta-data android:name="com.bytedance.ttgame.tob.artifact_version.gbsdk_optional_datalink_plugin" android:value="2.5.0.0-rc6"/>
+-        <meta-data android:name="ZEUS_PLUGIN_GBSDK_DATALINK" android:value="{apiVersionCode:25000,packageName:gbsdk.plugin.datalink,appKey:65239407c8e1b83da8fb182b08b0eb1a,appSecretKey:e312ef50600969e0f1cc1bd102a56aae,internalPath:gbsdk.plugin.datalink.apk,internalVersionCode:25000,minPluginVersion:25000}"/>
+-        <provider android:authorities="com.popcap.pvz2cthdbk.library.luffy.provider" android:enabled="true" android:exported="true" android:name="com.bytedance.ttgame.library.luffy.provider.LuffyProvider"/>
+-        <provider android:authorities="com.popcap.pvz2cthdbk.frankie" android:exported="false" android:name="com.bytedance.frankie.provider.FrankieProvider"/>
+-        <provider android:authorities="com.popcap.pvz2cthdbk.zeus.servermanager.main" android:exported="false" android:name="com.volcengine.zeus.servermanager.MainServerManager"/>
+-        <provider android:authorities="com.popcap.pvz2cthdbk.zeus.provider.proxy.main" android:exported="false" android:name="com.volcengine.zeus.provider.MainProcessProviderProxy"/>
+-        <provider android:authorities="com.popcap.pvz2cthdbk.zeus.fileprovider" android:grantUriPermissions="true" android:name="com.volcengine.zeus.FileProvider"/>
+-        <provider android:authorities="com.popcap.pvz2cthdbk.lifecycle-trojan" android:exported="false" android:multiprocess="true" android:name="gbsdk.android.arch.lifecycle.ProcessLifecycleOwnerInitializer"/>
+-        <activity android:configChanges="orientation|screenSize" android:exported="true" android:name="com.bytedance.ttgame.tob.common.host.base.impl.debug.DebugInfoActivity"/>
+-        <provider android:authorities="com.popcap.pvz2cthdbk.ApkChannelFileProvider" android:exported="false" android:initOrder="999999" android:name="com.bytedance.ttgame.tob.common.host.base.impl.applog.ApkChannelFileProvider"/>
+-        <service android:exported="false" android:name="com.bytedance.ttgame.tob.common.host.base.impl.applog.ApkChannelService" android:process=":apkchannel"/>
+-        <activity android:configChanges="orientation|screenSize" android:name="com.bytedance.ttgame.tob.common.host.framework.permission.PermissionActivity" android:theme="@style/Gbsdk.Theme.ActivityDialogStyle"/>
+-        <activity android:configChanges="orientation|screenSize" android:launchMode="singleTop" android:name="com.bytedance.ttgame.tob.common.host.main.plugin.PluginUpdateStateActivity" android:theme="@style/Gbsdk.Theme.UpdateActivityDialogStyle" android:windowSoftInputMode="adjustPan"/>
+-        <activity android:name="com.bytedance.ttgame.tob.common.host.main.debug.DebugModeActivity"/>
+-        <activity android:name="com.bytedance.ttgame.tob.common.host.main.debug.InterceptorActivity" android:theme="@style/Gbsdk.Theme.AppCompat.Dialog"/>
+-        <provider android:authorities="com.popcap.pvz2cthdbk.osdkcommon.fileprovider" android:exported="false" android:grantUriPermissions="true" android:name="com.bytedance.ttgame.tob.common.host.main.GBFileProvider">
+-            <meta-data android:name="gbsdk.android.support.FILE_PROVIDER_PATHS" android:resource="@xml/gbsdk_file_paths"/>
+-        </provider>
+-        <meta-data android:name="com.bytedance.ttgame.tob.artifact_version.gbsdk_common_host" android:value="2.5.0.0-rc6"/>
+-        <provider android:authorities="com.popcap.pvz2cthdbk.zeus.servermanager.push.com.bytedance.ttgame.tob.common" android:exported="false" android:name="com.bytedance.ttgame.tob.packer.common.StubServerManager$PushServerManager" android:process=":push"/>
+-        <activity android:configChanges="keyboardHidden|navigation|orientation|screenSize" android:exported="false" android:name="com.bytedance.ttgame.tob.packer.common.StubActivity$AppCompat" android:windowSoftInputMode="stateHidden|adjustResize"/>
+-        <activity android:configChanges="keyboardHidden|navigation|orientation|screenSize" android:exported="false" android:name="com.bytedance.ttgame.tob.packer.common.StubActivity$AppCompat_T" android:theme="@android:style/Theme.Translucent" android:windowSoftInputMode="stateHidden|adjustResize"/>
+-        <activity android:configChanges="keyboardHidden|navigation|orientation|screenSize" android:exported="false" android:name="com.bytedance.ttgame.tob.packer.common.StubActivity$Activity" android:windowSoftInputMode="stateHidden|adjustResize"/>
+-        <activity android:configChanges="keyboardHidden|navigation|orientation|screenSize" android:exported="false" android:name="com.bytedance.ttgame.tob.packer.common.StubActivity$Activity_T" android:theme="@android:style/Theme.Translucent" android:windowSoftInputMode="stateHidden|adjustResize"/>
+-        <activity android:configChanges="keyboardHidden|navigation|orientation|screenSize" android:exported="false" android:name="com.bytedance.ttgame.tob.packer.debug.StubActivity$AppCompat" android:windowSoftInputMode="stateHidden|adjustResize"/>
+-        <activity android:configChanges="keyboardHidden|navigation|orientation|screenSize" android:exported="false" android:name="com.bytedance.ttgame.tob.packer.debug.StubActivity$AppCompat_T" android:theme="@android:style/Theme.Translucent" android:windowSoftInputMode="stateHidden|adjustResize"/>
+-        <activity android:configChanges="keyboardHidden|navigation|orientation|screenSize" android:exported="false" android:name="com.bytedance.ttgame.tob.packer.debug.StubActivity$Activity" android:windowSoftInputMode="stateHidden|adjustResize"/>
+-        <activity android:configChanges="keyboardHidden|navigation|orientation|screenSize" android:exported="false" android:name="com.bytedance.ttgame.tob.packer.debug.StubActivity$Activity_T" android:theme="@android:style/Theme.Translucent" android:windowSoftInputMode="stateHidden|adjustResize"/>
+-        <activity android:configChanges="keyboardHidden|navigation|orientation|screenSize" android:exported="false" android:name="com.bytedance.ttgame.tob.packer.debug.StubActivity$AppCompat_Portrait" android:screenOrientation="portrait" android:windowSoftInputMode="stateHidden|adjustResize"/>
+-        <meta-data android:name="com.bytedance.ttgame.tob.artifact_version.gbsdk_common_plugin" android:value="2.5.0.0-rc6"/>
+-        <meta-data android:name="ZEUS_PLUGIN_GBSDK_COMMON" android:value="{apiVersionCode:25000,packageName:gbsdk.plugin.common,appKey:7296581568dbd58b41bf9aba0fc25850,appSecretKey:4d3f2fe71336e07e1ef1a366c60d6e3b,internalPath:gbsdk.plugin.common.apk,internalVersionCode:25000,minPluginVersion:25000}"/>
+-        <meta-data android:name="ZEUS_PLUGIN_GBSDK_DEBUG" android:value="{apiVersionCode:25000,packageName:gbsdk.plugin.debug,appKey:c45e51250ab7c3171b8e5682060b849b,appSecretKey:6af27e8b1fd5e83cc4da31866ec5b2e8,internalPath:gbsdk.plugin.debug.apk,internalVersionCode:25000}"/>
+-        <activity android:exported="false" android:name="com.bytedance.applog.migrate.MigrateDetectorActivity"/>
+-        <receiver android:enabled="true" android:exported="false" android:name="com.bytedance.applog.collector.Collector"/>
+-        <meta-data android:name="com.bytedance.ttgame.tob.artifact_version.gbsdk_optional_applog" android:value="2.5.0.0-rc6"/>
+-        <activity android:configChanges="keyboardHidden|orientation|screenSize" android:name="com.heepay.plugin.activity.HyNotityActivity" android:screenOrientation="behind" android:theme="@style/HyHeepaySDKTheme"/>
+-        <activity android:configChanges="locale|keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|density|layoutDirection|fontScale" android:exported="false" android:name="com.alipay.sdk.app.H5PayActivity" android:theme="@android:style/Theme.NoTitleBar"/>
+-        <activity android:configChanges="locale|keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|density|layoutDirection|fontScale" android:exported="false" android:name="com.alipay.sdk.app.H5AuthActivity" android:theme="@android:style/Theme.NoTitleBar"/>
+-        <activity android:configChanges="locale|keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|density|layoutDirection|fontScale" android:exported="true" android:launchMode="singleInstance" android:name="com.alipay.sdk.app.PayResultActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+-        <activity android:configChanges="locale|keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|density|layoutDirection|fontScale" android:exported="true" android:launchMode="singleTask" android:name="com.alipay.sdk.app.AlipayResultActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+-        <activity android:configChanges="locale|keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|density|layoutDirection|fontScale" android:exported="false" android:name="com.alipay.sdk.app.H5OpenAuthActivity" android:screenOrientation="behind" android:windowSoftInputMode="stateHidden|adjustResize"/>
+-        <activity android:configChanges="locale|keyboard|keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|density|layoutDirection|fontScale" android:exported="false" android:name="com.alipay.sdk.app.APayEntranceActivity" android:theme="@android:style/Theme.Translucent.NoTitleBar"/>
+         <meta-data android:name="launchActivity" android:value="com.popcap.pvz2cthddev.SexyAppActivity"/>
+         <uses-library android:name="org.apache.http.legacy" android:required="false"/>
+-        <activity android:configChanges="keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|fontScale" android:exported="true" android:launchMode="singleTask" android:name="com.talkweb.twOfflineSdk.activity.PermisionActivity" android:screenOrientation="landscape" android:theme="@android:style/Theme.NoTitleBar" android:windowSoftInputMode="stateAlwaysHidden">
++        <activity android:configChanges="keyboardHidden|navigation|orientation|screenLayout|screenSize|smallestScreenSize|layoutDirection|fontScale" android:exported="true" android:launchMode="singleTask" android:name="com.talkweb.twOfflineSdk.activity.PermisionActivity" android:screenOrientation="landscape" android:theme="@android:style/Theme.NoTitleBar" android:windowSoftInputMode="stateAlwaysHidden">
+             <intent-filter>
+                 <action android:name="android.intent.action.MAIN"/>
+                 <category android:name="android.intent.category.LAUNCHER"/>
+             </intent-filter>
+         </activity>
+-        <meta-data android:name="com.huawei.hms.client.service.name:ads-identifier" android:value="ads-identifier:3.4.62.300"/>
+     </application>
+-    <uses-permission android:name="android.permission.DOWNLOAD_WITHOUT_NOTIFICATION"/>
+-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+-    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+-    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+-    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"/>
+-    <uses-permission android:name="android.permission.REORDER_TASKS"/>
+-    <permission android:name="android.permission.MOUNT_UNMOUNT_FILESYSTEMS"/>
+-    <permission android:name="android.permission.MOUNT_UNMOUNT_FILESYSTEMS"/>
+-    <uses-permission android:name="android.permission.DISABLE_KEYGUARD"/>
+-    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE"/>
+-    <uses-permission android:name="android.permission.VIBRATE"/>
+-    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE"/>
+-    <uses-permission android:name="android.webkit.permission.PLUGIN"/>
+-    <queries>
+-        <package android:name="com.tencent.mm"/>
+-    </queries>
+-    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+-    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+     <supports-screens android:anyDensity="true" android:largeScreens="true" android:normalScreens="true" android:resizeable="true" android:smallScreens="true"/>
+-    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+-    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
+-    <uses-permission android:name="android.permission.INTERNET"/>
+-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+-    <uses-permission android:name="android.permission.WRITE_SETTINGS"/>
+-    <uses-permission android:name="com.asus.msa.SupplementaryDID.ACCESS"/>
+-    <uses-permission android:name="freemme.permission.msa"/>
+-    <queries>
+-        <package android:name="com.google.android.gms"/>
+-        <package android:name="com.android.vending"/>
+-        <package android:name="com.android.creator"/>
+-        <package android:name="com.mdid.msa"/>
+-        <package android:name="com.samsung.android.deviceidservice"/>
+-        <package android:name="com.coolpad.deviceidsupport"/>
+-        <package android:name="com.heytap.openid"/>
+-        <package android:name="com.huawei.hwid"/>
+-        <package android:name="com.huawei.hwid.tv"/>
+-        <package android:name="com.huawei.hms"/>
+-        <package android:name="com.asus.msa.SupplementaryDID"/>
+-        <package android:name="com.zui.deviceidservice"/>
+-    </queries>
+ </manifest>
+--- a/smali\com\popcap\network\PCPNetWork.smali
++++ b/smali\com\popcap\network\PCPNetWork.smali
+@@ -25,39 +25,10 @@
+ 
+ .method public static GetNetData(Ljava/util/Map;)Ljava/lang/String;
+     .locals 1
+-    .annotation system Ldalvik/annotation/Signature;
+-        value = {
+-            "(",
+-            "Ljava/util/Map<",
+-            "Ljava/lang/String;",
+-            "Ljava/lang/String;",
+-            ">;)",
+-            "Ljava/lang/String;"
+-        }
+-    .end annotation
+ 
+-    .line 13
+-    sget-object v0, Lcom/popcap/network/PCPNetWork;->sUrl:Ljava/lang/String;
++    const-string v0, ""
+ 
+-    if-nez v0, :cond_0
+-
+-    .line 15
+-    new-instance p0, Ljava/lang/String;
+-
+-    invoke-direct {p0}, Ljava/lang/String;-><init>()V
+-
+-    return-object p0
+-
+-    .line 17
+-    :cond_0
+-    invoke-static {v0, p0}, Lcom/popcap/util/NetWorkHttp;->HttpReq(Ljava/lang/String;Ljava/util/Map;)Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    .line 18
+-    invoke-static {p0}, Lcom/popcap/util/NtfUtil;->SaveLogServer(Ljava/lang/String;)V
+-
+-    return-object p0
++    return-object v0
+ .end method
+ 
+ .method public static SetURl(Ljava/lang/String;)V
+--- a/smali\com\popcap\pvz2cthddev\AndroidGameApp.smali
++++ b/smali\com\popcap\pvz2cthddev\AndroidGameApp.smali
+@@ -469,24 +469,13 @@
+ .end method
+ 
+ .method private Device_ExitApp()V
+-    .locals 1
+-
+-    .line 1274
+-    iget-object v0, p0, Lcom/popcap/pvz2cthddev/AndroidGameApp;->mActivity:Lcom/popcap/pvz2cthddev/SexyAppFrameworkActivity;
+-
+-    invoke-virtual {v0}, Lcom/popcap/pvz2cthddev/SexyAppFrameworkActivity;->finish()V
+-
+-    .line 1275
+-    invoke-static {}, Landroid/os/Process;->myPid()I
+-
+-    move-result v0
+-
+-    invoke-static {v0}, Landroid/os/Process;->killProcess(I)V
+-
+-    const/4 v0, 0x0
+-
+-    .line 1276
+-    invoke-static {v0}, Ljava/lang/System;->exit(I)V
++    .locals 2
++
++    const-string v0, "ExitTrace"
++
++    const-string v1, "Device_ExitApp suppressed"
++
++    invoke-static {v0, v1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+ 
+     return-void
+ .end method
+--- a/smali\com\popcap\pvz2cthddev\AndroidHttpProxy.smali
++++ b/smali\com\popcap\pvz2cthddev\AndroidHttpProxy.smali
+@@ -69,185 +69,16 @@
+ 
+ # virtual methods
+ .method public GetNetworkStatus()I
+-    .locals 8
+-
+-    const/4 v0, 0x1
+-
+-    .line 65
+-    invoke-static {v0}, Landroid/net/ConnectivityManager;->isNetworkTypeValid(I)Z
+-
+-    move-result v1
+-
+-    const/4 v2, 0x0
+-
+-    .line 66
+-    invoke-static {v2}, Landroid/net/ConnectivityManager;->isNetworkTypeValid(I)Z
+-
+-    move-result v3
+-
+-    const/4 v4, 0x6
+-
+-    .line 67
+-    invoke-static {v4}, Landroid/net/ConnectivityManager;->isNetworkTypeValid(I)Z
+-
+-    move-result v5
+-
+-    const/16 v6, 0x9
+-
+-    .line 68
+-    invoke-static {v6}, Landroid/net/ConnectivityManager;->isNetworkTypeValid(I)Z
+-
+-    move-result v7
+-
+-    if-nez v1, :cond_0
+-
+-    if-nez v3, :cond_0
+-
+-    if-nez v5, :cond_0
+-
+-    if-nez v7, :cond_0
+-
+-    return v2
+-
+-    .line 75
+-    :cond_0
+-    iget-object v1, p0, Lcom/popcap/pvz2cthddev/AndroidHttpProxy;->mConnectivityManager:Landroid/net/ConnectivityManager;
+-
+-    invoke-virtual {v1}, Landroid/net/ConnectivityManager;->getActiveNetworkInfo()Landroid/net/NetworkInfo;
+-
+-    move-result-object v1
+-
+-    if-eqz v1, :cond_5
+-
+-    .line 79
+-    invoke-virtual {v1}, Landroid/net/NetworkInfo;->isConnected()Z
+-
+-    move-result v2
+-
+-    if-eqz v2, :cond_4
+-
+-    .line 81
+-    invoke-virtual {v1}, Landroid/net/NetworkInfo;->getType()I
+-
+-    move-result v2
+-
+-    if-nez v2, :cond_1
+-
+-    return v0
+-
+-    .line 84
+-    :cond_1
+-    invoke-virtual {v1}, Landroid/net/NetworkInfo;->getType()I
+-
+-    move-result v2
+-
+-    if-ne v2, v4, :cond_2
+-
+-    return v0
+-
+-    .line 87
+-    :cond_2
+-    invoke-virtual {v1}, Landroid/net/NetworkInfo;->getType()I
+-
+-    move-result v2
+-
+-    if-ne v2, v0, :cond_3
++    .locals 1
+ 
+     const/4 v0, 0x2
+ 
+     return v0
+-
+-    .line 90
+-    :cond_3
+-    invoke-virtual {v1}, Landroid/net/NetworkInfo;->getType()I
+-
+-    move-result v0
+-
+-    if-ne v0, v6, :cond_4
+-
+-    const/4 v0, 0x4
+-
+-    return v0
+-
+-    :cond_4
+-    const/4 v0, 0x3
+-
+-    return v0
+-
+-    :cond_5
+-    return v2
+ .end method
+ 
+ .method LogNetworkInfo()V
+-    .locals 5
++    .locals 0
+ 
+-    const/4 v0, 0x1
+-
+-    .line 30
+-    invoke-static {v0}, Landroid/net/ConnectivityManager;->isNetworkTypeValid(I)Z
+-
+-    .line 31
+-    iget-object v1, p0, Lcom/popcap/pvz2cthddev/AndroidHttpProxy;->mConnectivityManager:Landroid/net/ConnectivityManager;
+-
+-    invoke-virtual {v1}, Landroid/net/ConnectivityManager;->getNetworkPreference()I
+-
+-    .line 32
+-    iget-object v1, p0, Lcom/popcap/pvz2cthddev/AndroidHttpProxy;->mConnectivityManager:Landroid/net/ConnectivityManager;
+-
+-    invoke-virtual {v1}, Landroid/net/ConnectivityManager;->getBackgroundDataSetting()Z
+-
+-    .line 33
+-    invoke-static {v0}, Landroid/net/ConnectivityManager;->isNetworkTypeValid(I)Z
+-
+-    const/4 v0, 0x0
+-
+-    .line 34
+-    invoke-static {v0}, Landroid/net/ConnectivityManager;->isNetworkTypeValid(I)Z
+-
+-    .line 37
+-    iget-object v1, p0, Lcom/popcap/pvz2cthddev/AndroidHttpProxy;->mConnectivityManager:Landroid/net/ConnectivityManager;
+-
+-    invoke-virtual {v1}, Landroid/net/ConnectivityManager;->getActiveNetworkInfo()Landroid/net/NetworkInfo;
+-
+-    move-result-object v1
+-
+-    if-eqz v1, :cond_0
+-
+-    .line 40
+-    invoke-virtual {v1}, Landroid/net/NetworkInfo;->toString()Ljava/lang/String;
+-
+-    .line 43
+-    :cond_0
+-    iget-object v1, p0, Lcom/popcap/pvz2cthddev/AndroidHttpProxy;->mConnectivityManager:Landroid/net/ConnectivityManager;
+-
+-    invoke-virtual {v1}, Landroid/net/ConnectivityManager;->getAllNetworkInfo()[Landroid/net/NetworkInfo;
+-
+-    move-result-object v1
+-
+-    if-eqz v1, :cond_1
+-
+-    .line 47
+-    array-length v2, v1
+-
+-    :goto_0
+-    if-ge v0, v2, :cond_1
+-
+-    aget-object v3, v1, v0
+-
+-    .line 49
+-    const-string v4, "network"
+-
+-    invoke-virtual {v3}, Landroid/net/NetworkInfo;->toString()Ljava/lang/String;
+-
+-    move-result-object v3
+-
+-    invoke-static {v4, v3}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    add-int/lit8 v0, v0, 0x1
+-
+-    goto :goto_0
+-
+-    :cond_1
+     return-void
+ .end method
+ 
+--- a/smali\com\popcap\pvz2cthddev\AndroidHttpTransaction.smali
++++ b/smali\com\popcap\pvz2cthddev\AndroidHttpTransaction.smali
+@@ -10,6 +10,8 @@
+ .field private mConnection:Ljava/net/HttpURLConnection;
+ 
+ .field private volatile mErrorCode:Ljava/lang/String;
++.field private mReqKey:Ljava/lang/String;
++.field private mUrl:Ljava/lang/String;
+ 
+ .field private mNativeTransaction:J
+ 
+@@ -31,6 +33,8 @@
+     .line 24
+     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+ 
++    iput-object p4, p0, Lcom/popcap/pvz2cthddev/AndroidHttpTransaction;->mUrl:Ljava/lang/String;
++
+     .line 20
+     const-string v0, ""
+ 
+@@ -484,38 +488,25 @@
+ .method public GetResponseHeader(Ljava/lang/String;)Ljava/lang/String;
+     .locals 2
+ 
+-    .line 219
+-    iget-object v0, p0, Lcom/popcap/pvz2cthddev/AndroidHttpTransaction;->mConnection:Ljava/net/HttpURLConnection;
+-
+-    invoke-virtual {v0, p1}, Ljava/net/HttpURLConnection;->getHeaderField(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    .line 220
+-    const-string v1, "\"%s\" <- GetResponseHeader( \"%s\" )"
+-
+-    filled-new-array {v0, p1}, [Ljava/lang/Object;
+-
+-    move-result-object p1
+-
+-    invoke-static {v1, p1}, Ljava/lang/String;->format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    const-string v1, "AndroidHttpTransaction.java"
+-
+-    invoke-static {v1, p1}, Landroid/util/Log;->v(Ljava/lang/String;Ljava/lang/String;)I
++    iget-object v0, p0, Lcom/popcap/pvz2cthddev/AndroidHttpTransaction;->mUrl:Ljava/lang/String;
++
++    iget-object v1, p0, Lcom/popcap/pvz2cthddev/AndroidHttpTransaction;->mReqKey:Ljava/lang/String;
++
++    invoke-static {v0, v1}, Lcom/popcap/pvz2cthddev/OfflineHttpStub;->contentType(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v0
+ 
+     return-object v0
+ .end method
+ 
+ .method public GetResponseLength()I
+-    .locals 1
+-
+-    .line 214
+-    iget-object v0, p0, Lcom/popcap/pvz2cthddev/AndroidHttpTransaction;->mConnection:Ljava/net/HttpURLConnection;
+-
+-    invoke-virtual {v0}, Ljava/net/HttpURLConnection;->getContentLength()I
++    .locals 2
++
++    iget-object v0, p0, Lcom/popcap/pvz2cthddev/AndroidHttpTransaction;->mUrl:Ljava/lang/String;
++
++    iget-object v1, p0, Lcom/popcap/pvz2cthddev/AndroidHttpTransaction;->mReqKey:Ljava/lang/String;
++
++    invoke-static {v0, v1}, Lcom/popcap/pvz2cthddev/OfflineHttpStub;->length(Ljava/lang/String;Ljava/lang/String;)I
+ 
+     move-result v0
+ 
+@@ -523,77 +514,29 @@
+ .end method
+ 
+ .method public GetStatusCode()I
+-    .locals 4
+-
+-    .line 188
+-    :try_start_0
+-    iget-object v0, p0, Lcom/popcap/pvz2cthddev/AndroidHttpTransaction;->mConnection:Ljava/net/HttpURLConnection;
+-
+-    invoke-virtual {v0}, Ljava/net/HttpURLConnection;->getResponseCode()I
++    .locals 2
++
++    iget-object v0, p0, Lcom/popcap/pvz2cthddev/AndroidHttpTransaction;->mUrl:Ljava/lang/String;
++
++    iget-object v1, p0, Lcom/popcap/pvz2cthddev/AndroidHttpTransaction;->mReqKey:Ljava/lang/String;
++
++    invoke-static {v0, v1}, Lcom/popcap/pvz2cthddev/OfflineHttpStub;->status(Ljava/lang/String;Ljava/lang/String;)I
+ 
+     move-result v0
+ 
+-    .line 189
+-    const-string v1, "AndroidHttpTransaction.java"
+-
+-    const-string v2, "%d <- GetStatusCode()"
+-
+-    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+-
+-    move-result-object v3
+-
+-    filled-new-array {v3}, [Ljava/lang/Object;
+-
+-    move-result-object v3
+-
+-    invoke-static {v2, v3}, Ljava/lang/String;->format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+-
+-    move-result-object v2
+-
+-    invoke-static {v1, v2}, Landroid/util/Log;->v(Ljava/lang/String;Ljava/lang/String;)I
+-    :try_end_0
+-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+-
+     return v0
+-
+-    :catch_0
+-    const/4 v0, 0x0
+-
+-    return v0
+ .end method
+ 
+ .method public GetStatusLine()Ljava/lang/String;
+-    .locals 4
+-
+-    .line 202
+-    :try_start_0
+-    iget-object v0, p0, Lcom/popcap/pvz2cthddev/AndroidHttpTransaction;->mConnection:Ljava/net/HttpURLConnection;
+-
+-    invoke-virtual {v0}, Ljava/net/HttpURLConnection;->getResponseMessage()Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    .line 203
+-    const-string v1, "AndroidHttpTransaction.java"
+-
+-    const-string v2, "\"%s\" <- GetStatusLine()"
+-
+-    filled-new-array {v0}, [Ljava/lang/Object;
+-
+-    move-result-object v3
+-
+-    invoke-static {v2, v3}, Ljava/lang/String;->format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+-
+-    move-result-object v2
+-
+-    invoke-static {v1, v2}, Landroid/util/Log;->v(Ljava/lang/String;Ljava/lang/String;)I
+-    :try_end_0
+-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+-
+-    return-object v0
+-
+-    :catch_0
+-    const/4 v0, 0x0
++    .locals 2
++
++    iget-object v0, p0, Lcom/popcap/pvz2cthddev/AndroidHttpTransaction;->mUrl:Ljava/lang/String;
++
++    iget-object v1, p0, Lcom/popcap/pvz2cthddev/AndroidHttpTransaction;->mReqKey:Ljava/lang/String;
++
++    invoke-static {v0, v1}, Lcom/popcap/pvz2cthddev/OfflineHttpStub;->reason(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v0
+ 
+     return-object v0
+ .end method
+@@ -700,6 +643,8 @@
+     .line 42
+     iput-object p1, p0, Lcom/popcap/pvz2cthddev/AndroidHttpTransaction;->mRequestBody:[B
+ 
++    invoke-static {p1}, Lcom/popcap/pvz2cthddev/OfflineHttpStub;->observeBody([B)V
++
+     .line 43
+     iget-object p1, p0, Lcom/popcap/pvz2cthddev/AndroidHttpTransaction;->mConnection:Ljava/net/HttpURLConnection;
+ 
+@@ -711,13 +656,25 @@
+ .end method
+ 
+ .method public SetRequestHeader(Ljava/lang/String;Ljava/lang/String;)V
+-    .locals 1
+-
+-    .line 37
++    .locals 2
++
+     iget-object v0, p0, Lcom/popcap/pvz2cthddev/AndroidHttpTransaction;->mConnection:Ljava/net/HttpURLConnection;
+ 
+     invoke-virtual {v0, p1, p2}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
+ 
++    if-eqz p1, :cond_0
++
++    const-string v1, "req"
++
++    invoke-virtual {v1, p1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
++
++    move-result v1
++
++    if-eqz v1, :cond_0
++
++    iput-object p2, p0, Lcom/popcap/pvz2cthddev/AndroidHttpTransaction;->mReqKey:Ljava/lang/String;
++
++    :cond_0
+     return-void
+ .end method
+ 
+@@ -864,267 +821,30 @@
+ .end method
+ 
+ .method public run()V
+-    .locals 8
+-
+-    .line 67
+-    const-string v0, ":"
+-
+-    const-string v1, "AndroidHttpTransaction.java"
+-
+-    .line 0
+-    const-string v2, "run():"
+-
+-    .line 67
+-    :try_start_0
+-    new-instance v3, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v3, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+-
+-    invoke-virtual {v3, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+-
+-    move-result-object v2
+-
+-    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object v2
+-
+-    invoke-static {}, Ljava/lang/Thread;->currentThread()Ljava/lang/Thread;
+-
+-    move-result-object v3
+-
+-    invoke-virtual {v3}, Ljava/lang/Thread;->getName()Ljava/lang/String;
+-
+-    move-result-object v3
+-
+-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object v2
+-
+-    const-string v3, " connectTimeout = "
+-
+-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object v2
+-
+-    iget-object v3, p0, Lcom/popcap/pvz2cthddev/AndroidHttpTransaction;->mConnection:Ljava/net/HttpURLConnection;
+-
+-    invoke-virtual {v3}, Ljava/net/HttpURLConnection;->getConnectTimeout()I
+-
+-    move-result v3
+-
+-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+-
+-    move-result-object v2
+-
+-    const-string v3, ", readTimeout"
+-
+-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object v2
+-
+-    iget-object v3, p0, Lcom/popcap/pvz2cthddev/AndroidHttpTransaction;->mConnection:Ljava/net/HttpURLConnection;
+-
+-    invoke-virtual {v3}, Ljava/net/HttpURLConnection;->getReadTimeout()I
+-
+-    move-result v3
+-
+-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+-
+-    move-result-object v2
+-
+-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v2
+-
+-    invoke-static {v1, v2}, Landroid/util/Log;->v(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    .line 69
+-    iget-object v2, p0, Lcom/popcap/pvz2cthddev/AndroidHttpTransaction;->mConnection:Ljava/net/HttpURLConnection;
+-
+-    invoke-virtual {v2}, Ljava/net/HttpURLConnection;->connect()V
+-
+-    .line 70
+-    iget-object v2, p0, Lcom/popcap/pvz2cthddev/AndroidHttpTransaction;->mRequestBody:[B
+-
+-    if-eqz v2, :cond_0
+-
+-    .line 72
+-    iget-object v2, p0, Lcom/popcap/pvz2cthddev/AndroidHttpTransaction;->mConnection:Ljava/net/HttpURLConnection;
+-
+-    invoke-virtual {v2}, Ljava/net/HttpURLConnection;->getOutputStream()Ljava/io/OutputStream;
+-
+-    move-result-object v2
+-
+-    .line 73
+-    iget-object v3, p0, Lcom/popcap/pvz2cthddev/AndroidHttpTransaction;->mRequestBody:[B
+-
+-    invoke-virtual {v2, v3}, Ljava/io/OutputStream;->write([B)V
+-
+-    .line 74
+-    invoke-virtual {v2}, Ljava/io/OutputStream;->close()V
+-
+-    .line 78
++    .locals 3
++
++    iget-object v0, p0, Lcom/popcap/pvz2cthddev/AndroidHttpTransaction;->mUrl:Ljava/lang/String;
++
++    iget-object v1, p0, Lcom/popcap/pvz2cthddev/AndroidHttpTransaction;->mReqKey:Ljava/lang/String;
++
++    invoke-static {v0, v1}, Lcom/popcap/pvz2cthddev/OfflineHttpStub;->bodyFor(Ljava/lang/String;Ljava/lang/String;)[B
++
++    move-result-object v2
++
++    if-nez v2, :cond_0
++
++    return-void
++
+     :cond_0
+-    iget-object v2, p0, Lcom/popcap/pvz2cthddev/AndroidHttpTransaction;->mConnection:Ljava/net/HttpURLConnection;
+-
+-    invoke-virtual {v2}, Ljava/net/HttpURLConnection;->getResponseCode()I
+-
+-    move-result v2
+-
+-    const/16 v3, 0x12c
+-
+-    if-ge v2, v3, :cond_1
+-
+-    .line 81
+-    iget-object v2, p0, Lcom/popcap/pvz2cthddev/AndroidHttpTransaction;->mConnection:Ljava/net/HttpURLConnection;
+-
+-    invoke-virtual {v2}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
+-
+-    move-result-object v2
+-
+-    goto :goto_0
+-
+-    .line 85
+-    :cond_1
+-    iget-object v2, p0, Lcom/popcap/pvz2cthddev/AndroidHttpTransaction;->mConnection:Ljava/net/HttpURLConnection;
+-
+-    invoke-virtual {v2}, Ljava/net/HttpURLConnection;->getErrorStream()Ljava/io/InputStream;
+-
+-    move-result-object v2
+-
+-    :goto_0
+-    if-eqz v2, :cond_3
+-
+-    .line 90
+     invoke-direct {p0}, Lcom/popcap/pvz2cthddev/AndroidHttpTransaction;->FireReceivedResponse()V
+ 
+-    const/16 v3, 0x4000
+-
+-    .line 91
+-    new-array v3, v3, [B
+-
+-    .line 94
+-    :goto_1
+-    iget-wide v4, p0, Lcom/popcap/pvz2cthddev/AndroidHttpTransaction;->mNativeTransaction:J
+-
+-    const-wide/16 v6, 0x0
+-
+-    cmp-long v4, v6, v4
+-
+-    if-eqz v4, :cond_2
+-
+-    invoke-virtual {v2, v3}, Ljava/io/InputStream;->read([B)I
+-
+-    move-result v4
+-
+-    const/4 v5, -0x1
+-
+-    if-eq v4, v5, :cond_2
+-
+-    .line 96
+-    invoke-direct {p0, v3, v4}, Lcom/popcap/pvz2cthddev/AndroidHttpTransaction;->FireReceivedData([BI)V
+-
+-    goto :goto_1
+-
+-    .line 98
+-    :cond_2
+-    invoke-virtual {v2}, Ljava/io/InputStream;->close()V
+-
+-    .line 100
++    const/4 v0, 0x0
++
++    array-length v1, v2
++
++    invoke-direct {p0, v2, v1}, Lcom/popcap/pvz2cthddev/AndroidHttpTransaction;->FireReceivedData([BI)V
++
+     invoke-direct {p0}, Lcom/popcap/pvz2cthddev/AndroidHttpTransaction;->FireTransactionComplete()V
+ 
+-    goto :goto_2
+-
+-    .line 89
+-    :cond_3
+-    new-instance v2, Ljava/io/IOException;
+-
+-    const-string v3, "No response stream"
+-
+-    invoke-direct {v2, v3}, Ljava/io/IOException;-><init>(Ljava/lang/String;)V
+-
+-    throw v2
+-    :try_end_0
+-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_1
+-    .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_0
+-
+-    :catch_0
+-    move-exception v0
+-
+-    .line 111
+-    invoke-static {v0}, Lcom/popcap/pvz2cthddev/AndroidHttpTransaction;->requestErrorCode(Ljava/lang/Throwable;)Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    iput-object v0, p0, Lcom/popcap/pvz2cthddev/AndroidHttpTransaction;->mErrorCode:Ljava/lang/String;
+-
+-    .line 112
+-    invoke-direct {p0}, Lcom/popcap/pvz2cthddev/AndroidHttpTransaction;->FireTransactionError()V
+-
+-    goto :goto_2
+-
+-    :catch_1
+-    move-exception v2
+-
+-    .line 104
+-    invoke-static {v2}, Lcom/popcap/pvz2cthddev/AndroidHttpTransaction;->requestErrorCode(Ljava/lang/Throwable;)Ljava/lang/String;
+-
+-    move-result-object v3
+-
+-    iput-object v3, p0, Lcom/popcap/pvz2cthddev/AndroidHttpTransaction;->mErrorCode:Ljava/lang/String;
+-
+-    .line 105
+-    new-instance v3, Ljava/lang/StringBuilder;
+-
+-    const-string v4, "IOExcp():"
+-
+-    invoke-direct {v3, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+-
+-    invoke-virtual {v2}, Ljava/io/IOException;->toString()Ljava/lang/String;
+-
+-    move-result-object v2
+-
+-    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object v2
+-
+-    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object v0
+-
+-    invoke-static {}, Ljava/lang/Thread;->currentThread()Ljava/lang/Thread;
+-
+-    move-result-object v2
+-
+-    invoke-virtual {v2}, Ljava/lang/Thread;->getName()Ljava/lang/String;
+-
+-    move-result-object v2
+-
+-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object v0
+-
+-    const-string v2, ", nativePtr:"
+-
+-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object v0
+-
+-    iget-wide v2, p0, Lcom/popcap/pvz2cthddev/AndroidHttpTransaction;->mNativeTransaction:J
+-
+-    invoke-virtual {v0, v2, v3}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+-
+-    move-result-object v0
+-
+-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    invoke-static {v1, v0}, Landroid/util/Log;->v(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    .line 106
+-    invoke-direct {p0}, Lcom/popcap/pvz2cthddev/AndroidHttpTransaction;->FireTransactionError()V
+-
+-    :goto_2
+-    return-void
+-.end method
++    return-void
++.end method
+--- a/smali\com\popcap\pvz2cthddev\ErrorLogSender.smali
++++ b/smali\com\popcap\pvz2cthddev\ErrorLogSender.smali
+@@ -545,54 +545,7 @@
+ 
+ # virtual methods
+ .method public SendErroLog(Ljava/lang/String;)V
+-    .locals 2
+-
+-    .line 21
+-    :try_start_0
+-    new-instance v0, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    invoke-direct {p0}, Lcom/popcap/pvz2cthddev/ErrorLogSender;->GetAppendMsg()Ljava/lang/String;
+-
+-    move-result-object v1
+-
+-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object v0
+-
+-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object p1
+-
+-    const-string v0, "|\r\n"
+-
+-    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object p1
+-
+-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    .line 22
+-    new-instance v0, Lcom/popcap/pvz2cthddev/ErrorLogSender$TcpSocket;
+-
+-    invoke-direct {v0, p0}, Lcom/popcap/pvz2cthddev/ErrorLogSender$TcpSocket;-><init>(Lcom/popcap/pvz2cthddev/ErrorLogSender;)V
+-
+-    .line 23
+-    invoke-virtual {v0, p1}, Lcom/popcap/pvz2cthddev/ErrorLogSender$TcpSocket;->SendMsg(Ljava/lang/String;)V
+-    :try_end_0
+-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+-
+-    goto :goto_0
+-
+-    :catch_0
+-    move-exception p1
+-
+-    .line 26
+-    invoke-virtual {p1}, Ljava/io/IOException;->printStackTrace()V
+-
+-    :goto_0
++    .locals 0
++
+     return-void
+ .end method
+--- a/smali\com\popcap\pvz2cthddev\SexyAppActivity.smali
++++ b/smali\com\popcap\pvz2cthddev\SexyAppActivity.smali
+@@ -320,12 +320,16 @@
+ .method public onCreate(Landroid/os/Bundle;)V
+     .locals 0
+ 
++    invoke-static {p0}, Lcom/popcap/pvz2cthddev/OfflineHttpStub;->prepare(Ljava/lang/Object;)V
++
+     .line 78
+     invoke-static {p0}, Lcom/talkweb/twOfflineSdk/TwOfflineSDK;->onCreate(Landroid/app/Activity;)V
+ 
+     .line 80
+     invoke-super {p0, p1}, Lcom/popcap/pvz2cthddev/SexyAppFrameworkActivity;->onCreate(Landroid/os/Bundle;)V
+ 
++    invoke-static {p0}, Lcom/popcap/pvz2cthddev/OfflineHttpStub;->installUi(Ljava/lang/Object;)V
++
+     return-void
+ .end method
+ 
+--- a/smali\com\popcap\pvz2cthddev\SoHotUpdate.smali
++++ b/smali\com\popcap\pvz2cthddev\SoHotUpdate.smali
+@@ -2170,218 +2170,17 @@
+ .end method
+ 
+ .method static declared-synchronized load(Landroid/app/Activity;)V
+-    .locals 8
+-
+-    const-string v0, "checking "
+-
+-    const-string v1, "APK fallback: "
+-
+-    const-class v2, Lcom/popcap/pvz2cthddev/SoHotUpdate;
+-
+-    monitor-enter v2
+-
+-    .line 81
+-    :try_start_0
+-    sget-boolean v3, Lcom/popcap/pvz2cthddev/SoHotUpdate;->loaded:Z
+-    :try_end_0
+-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+-
+-    if-eqz v3, :cond_0
+-
+-    monitor-exit v2
++    .locals 1
++
++    const-string v0, "Src"
++
++    invoke-static {v0}, Ljava/lang/System;->loadLibrary(Ljava/lang/String;)V
++
++    const/4 v0, 0x1
++
++    sput-boolean v0, Lcom/popcap/pvz2cthddev/SoHotUpdate;->loaded:Z
+ 
+     return-void
+-
+-    .line 83
+-    :cond_0
+-    :try_start_1
+-    invoke-static {}, Landroid/os/Process;->is64Bit()Z
+-
+-    move-result v3
+-
+-    const-string v4, "os.arch"
+-
+-    invoke-static {v4}, Ljava/lang/System;->getProperty(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v4
+-
+-    new-instance v5, Ljava/io/File;
+-
+-    .line 84
+-    invoke-virtual {p0}, Landroid/app/Activity;->getApplicationInfo()Landroid/content/pm/ApplicationInfo;
+-
+-    move-result-object v6
+-
+-    iget-object v6, v6, Landroid/content/pm/ApplicationInfo;->nativeLibraryDir:Ljava/lang/String;
+-
+-    const-string v7, "libSrc.so"
+-
+-    invoke-direct {v5, v6, v7}, Ljava/io/File;-><init>(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    const/4 v6, 0x0
+-
+-    .line 83
+-    invoke-static {v6, v3, v4, v5}, Lcom/popcap/pvz2cthddev/SoPatchArchive;->patchAbi(ZZLjava/lang/String;Ljava/io/File;)Ljava/lang/String;
+-
+-    move-result-object v3
+-
+-    if-eqz v3, :cond_1
+-
+-    .line 86
+-    new-instance v4, Lcom/popcap/pvz2cthddev/SoHotUpdate;
+-
+-    invoke-direct {v4, p0, v3}, Lcom/popcap/pvz2cthddev/SoHotUpdate;-><init>(Landroid/app/Activity;Ljava/lang/String;)V
+-
+-    sput-object v4, Lcom/popcap/pvz2cthddev/SoHotUpdate;->instance:Lcom/popcap/pvz2cthddev/SoHotUpdate;
+-
+-    .line 87
+-    invoke-direct {v4}, Lcom/popcap/pvz2cthddev/SoHotUpdate;->loadCached()V
+-    :try_end_1
+-    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
+-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+-
+-    goto :goto_0
+-
+-    :catch_0
+-    move-exception p0
+-
+-    .line 90
+-    :try_start_2
+-    const-string v3, "SoHotUpdate"
+-
+-    new-instance v4, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v4, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+-
+-    invoke-virtual {v4, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+-
+-    move-result-object p0
+-
+-    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    invoke-static {v3, p0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    const/4 p0, 0x0
+-
+-    .line 91
+-    sput-object p0, Lcom/popcap/pvz2cthddev/SoHotUpdate;->instance:Lcom/popcap/pvz2cthddev/SoHotUpdate;
+-
+-    .line 93
+-    :cond_1
+-    :goto_0
+-    sget-object p0, Lcom/popcap/pvz2cthddev/SoHotUpdate;->instance:Lcom/popcap/pvz2cthddev/SoHotUpdate;
+-
+-    if-eqz p0, :cond_2
+-
+-    iget-object p0, p0, Lcom/popcap/pvz2cthddev/SoHotUpdate;->runningHash:Ljava/lang/String;
+-
+-    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+-
+-    move-result p0
+-
+-    if-eqz p0, :cond_3
+-
+-    .line 94
+-    :cond_2
+-    const-string p0, "Src"
+-
+-    invoke-static {p0}, Ljava/lang/System;->loadLibrary(Ljava/lang/String;)V
+-
+-    .line 95
+-    const-string p0, "SoHotUpdate"
+-
+-    const-string v1, "loaded APK libSrc.so"
+-
+-    invoke-static {p0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    :cond_3
+-    const/4 p0, 0x1
+-
+-    .line 97
+-    sput-boolean p0, Lcom/popcap/pvz2cthddev/SoHotUpdate;->loaded:Z
+-
+-    .line 98
+-    sget-object p0, Lcom/popcap/pvz2cthddev/SoHotUpdate;->instance:Lcom/popcap/pvz2cthddev/SoHotUpdate;
+-
+-    if-eqz p0, :cond_4
+-
+-    .line 99
+-    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
+-
+-    move-result-wide v3
+-
+-    const-wide/16 v5, 0x2710
+-
+-    add-long/2addr v3, v5
+-
+-    iput-wide v3, p0, Lcom/popcap/pvz2cthddev/SoHotUpdate;->checkDeadline:J
+-
+-    const-wide/16 v3, -0x3
+-
+-    .line 100
+-    sput-wide v3, Lcom/popcap/pvz2cthddev/SoHotUpdate;->status:J
+-
+-    .line 101
+-    const-string p0, "SoHotUpdate"
+-
+-    new-instance v1, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v1, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+-
+-    sget-object v0, Lcom/popcap/pvz2cthddev/SoHotUpdate;->instance:Lcom/popcap/pvz2cthddev/SoHotUpdate;
+-
+-    iget-object v0, v0, Lcom/popcap/pvz2cthddev/SoHotUpdate;->url:Ljava/lang/String;
+-
+-    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object v0
+-
+-    const-string v1, "so-patch.json"
+-
+-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object v0
+-
+-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    invoke-static {p0, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    .line 102
+-    sget-object p0, Lcom/popcap/pvz2cthddev/SoHotUpdate;->instance:Lcom/popcap/pvz2cthddev/SoHotUpdate;
+-
+-    .line 103
+-    new-instance v0, Ljava/lang/Thread;
+-
+-    invoke-static {p0}, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;
+-
+-    new-instance v1, Lcom/popcap/pvz2cthddev/SoHotUpdate$$ExternalSyntheticLambda5;
+-
+-    invoke-direct {v1, p0}, Lcom/popcap/pvz2cthddev/SoHotUpdate$$ExternalSyntheticLambda5;-><init>(Lcom/popcap/pvz2cthddev/SoHotUpdate;)V
+-
+-    const-string p0, "so-patch-check"
+-
+-    invoke-direct {v0, v1, p0}, Ljava/lang/Thread;-><init>(Ljava/lang/Runnable;Ljava/lang/String;)V
+-
+-    invoke-virtual {v0}, Ljava/lang/Thread;->start()V
+-    :try_end_2
+-    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+-
+-    .line 105
+-    :cond_4
+-    monitor-exit v2
+-
+-    return-void
+-
+-    :catchall_0
+-    move-exception p0
+-
+-    monitor-exit v2
+-
+-    throw p0
+ .end method
+ 
+ .method private loadCached()V
+--- a/smali\com\popcap\pvz2cthddev\TWPurchase.smali
++++ b/smali\com\popcap\pvz2cthddev\TWPurchase.smali
+@@ -759,174 +759,11 @@
+ .end method
+ 
+ .method public GetChannelUpdateUrl()Ljava/lang/String;
+-    .locals 7
+-
+-    .line 627
+-    sget-boolean v0, Lcom/popcap/pvz2cthddev/TWPurchase;->m_initSuccess:Z
+-
+-    const-string v1, ""
+-
+-    if-nez v0, :cond_0
+-
+-    return-object v1
+-
+-    .line 632
+-    :cond_0
+-    invoke-static {}, Lcom/talkweb/twOfflineSdk/TwOfflineSDK;->getChannelId()Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    .line 633
+-    new-instance v2, Ljava/lang/StringBuilder;
+-
+-    const-string v3, "http://verpay.talkyun.com.cn/109/updateurl/"
+-
+-    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+-
+-    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object v0
+-
+-    const-string v2, ".txt"
+-
+-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object v0
+-
+-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    .line 635
+-    new-instance v2, Ljava/lang/StringBuilder;
+-
+-    const-string v3, "TW_serverURL( "
+-
+-    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+-
+-    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object v2
+-
+-    const-string v3, " )"
+-
+-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object v2
+-
+-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v2
+-
+-    const-string v4, "TWPurchase_GetChannelUpdateUrl"
+-
+-    invoke-static {v4, v2}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    .line 639
+-    :try_start_0
+-    new-instance v2, Ljava/net/URL;
+-
+-    invoke-direct {v2, v0}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
+-
+-    .line 640
+-    invoke-virtual {v2}, Ljava/net/URL;->openConnection()Ljava/net/URLConnection;
+-
+-    move-result-object v0
+-
+-    check-cast v0, Ljava/net/HttpURLConnection;
+-
+-    .line 641
+-    invoke-virtual {v0}, Ljava/net/HttpURLConnection;->getResponseCode()I
+-
+-    move-result v2
+-
+-    const/16 v5, 0xc8
+-
+-    if-ne v2, v5, :cond_2
+-
+-    .line 644
+-    invoke-virtual {v0}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
+-
+-    move-result-object v0
+-
+-    .line 645
+-    new-instance v2, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    .line 647
+-    new-instance v5, Ljava/io/BufferedReader;
+-
+-    new-instance v6, Ljava/io/InputStreamReader;
+-
+-    invoke-direct {v6, v0}, Ljava/io/InputStreamReader;-><init>(Ljava/io/InputStream;)V
+-
+-    invoke-direct {v5, v6}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;)V
+-
+-    .line 648
+-    :goto_0
+-    invoke-virtual {v5}, Ljava/io/BufferedReader;->readLine()Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    if-eqz v0, :cond_1
+-
+-    .line 650
+-    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    goto :goto_0
+-
+-    .line 652
+-    :cond_1
+-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v1
+-
+-    .line 654
+-    new-instance v0, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    const-string v2, "TWPurchase_GetChannelUpdateUrl( "
+-
+-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object v0
+-
+-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object v0
+-
+-    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object v0
+-
+-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    invoke-static {v4, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    goto :goto_1
+-
+-    .line 658
+-    :cond_2
+-    const-string v0, "TW_getStatusCode Error"
+-
+-    invoke-static {v4, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+-    :try_end_0
+-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+-
+-    goto :goto_1
+-
+-    .line 663
+-    :catch_0
+-    const-string v0, "TW_getStatusCode Exception"
+-
+-    invoke-static {v4, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    :goto_1
+-    return-object v1
++    .locals 1
++
++    const-string v0, ""
++
++    return-object v0
+ .end method
+ 
+ .method public GetDeclare()Ljava/lang/String;
+--- a/smali\com\popcap\util\NetWorkHttp.smali
++++ b/smali\com\popcap\util\NetWorkHttp.smali
+@@ -14,299 +14,9 @@
+ .end method
+ 
+ .method public static HttpReq(Ljava/lang/String;Ljava/util/Map;)Ljava/lang/String;
+-    .locals 7
+-    .annotation system Ldalvik/annotation/Signature;
+-        value = {
+-            "(",
+-            "Ljava/lang/String;",
+-            "Ljava/util/Map<",
+-            "Ljava/lang/String;",
+-            "Ljava/lang/String;",
+-            ">;)",
+-            "Ljava/lang/String;"
+-        }
+-    .end annotation
++    .locals 1
+ 
+-    .line 20
+-    const-string v0, "UTF-8"
++    const-string v0, ""
+ 
+-    .line 26
+-    new-instance v1, Ljava/lang/StringBuffer;
+-
+-    invoke-direct {v1}, Ljava/lang/StringBuffer;-><init>()V
+-
+-    const/4 v2, 0x0
+-
+-    const/4 v3, 0x1
+-
+-    if-eqz p1, :cond_1
+-
+-    .line 30
+-    invoke-interface {p1}, Ljava/util/Map;->entrySet()Ljava/util/Set;
+-
+-    move-result-object p1
+-
+-    invoke-interface {p1}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+-
+-    move-result-object p1
+-
+-    :goto_0
+-    invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z
+-
+-    move-result v4
+-
+-    if-nez v4, :cond_0
+-
+-    .line 41
+-    invoke-virtual {v1}, Ljava/lang/StringBuffer;->length()I
+-
+-    move-result p1
+-
+-    sub-int/2addr p1, v3
+-
+-    invoke-virtual {v1, v2, p1}, Ljava/lang/StringBuffer;->substring(II)Ljava/lang/String;
+-
+-    .line 42
+-    new-instance p1, Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v1}, Ljava/lang/StringBuffer;->toString()Ljava/lang/String;
+-
+-    move-result-object v4
+-
+-    invoke-static {v4}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
+-
+-    move-result-object v4
+-
+-    invoke-direct {p1, v4}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+-
+-    const-string v4, " url = "
+-
+-    invoke-virtual {p1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object p1
+-
+-    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    move-result-object p1
+-
+-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    const-string v4, "**************** "
+-
+-    invoke-static {v4, p1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    goto :goto_1
+-
+-    .line 30
+-    :cond_0
+-    invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+-
+-    move-result-object v4
+-
+-    check-cast v4, Ljava/util/Map$Entry;
+-
+-    .line 32
+-    invoke-interface {v4}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+-
+-    move-result-object v5
+-
+-    check-cast v5, Ljava/lang/String;
+-
+-    invoke-virtual {v1, v5}, Ljava/lang/StringBuffer;->append(Ljava/lang/String;)Ljava/lang/StringBuffer;
+-
+-    .line 34
+-    const-string v5, "="
+-
+-    invoke-virtual {v1, v5}, Ljava/lang/StringBuffer;->append(Ljava/lang/String;)Ljava/lang/StringBuffer;
+-
+-    .line 36
+-    invoke-interface {v4}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+-
+-    move-result-object v4
+-
+-    check-cast v4, Ljava/lang/String;
+-
+-    invoke-virtual {v1, v4}, Ljava/lang/StringBuffer;->append(Ljava/lang/String;)Ljava/lang/StringBuffer;
+-
+-    .line 38
+-    const-string v4, "&"
+-
+-    invoke-virtual {v1, v4}, Ljava/lang/StringBuffer;->append(Ljava/lang/String;)Ljava/lang/StringBuffer;
+-
+-    goto :goto_0
+-
+-    :cond_1
+-    :goto_1
+-    const/4 p1, 0x0
+-
+-    .line 54
+-    :try_start_0
+-    new-instance v4, Ljava/net/URL;
+-
+-    invoke-direct {v4, p0}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
+-
+-    .line 56
+-    invoke-virtual {v4}, Ljava/net/URL;->openConnection()Ljava/net/URLConnection;
+-
+-    move-result-object p0
+-
+-    check-cast p0, Ljava/net/HttpURLConnection;
+-    :try_end_0
+-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_1
+-
+-    .line 58
+-    :try_start_1
+-    const-string p1, "POST"
+-
+-    invoke-virtual {p0, p1}, Ljava/net/HttpURLConnection;->setRequestMethod(Ljava/lang/String;)V
+-
+-    .line 60
+-    invoke-virtual {p0, v3}, Ljava/net/HttpURLConnection;->setDoOutput(Z)V
+-
+-    .line 62
+-    invoke-virtual {p0, v3}, Ljava/net/HttpURLConnection;->setDoInput(Z)V
+-
+-    .line 64
+-    invoke-virtual {p0, v2}, Ljava/net/HttpURLConnection;->setUseCaches(Z)V
+-
+-    .line 66
+-    const-string p1, "Content-Type"
+-
+-    .line 67
+-    const-string v2, "application/x-www-form-urlencoded"
+-
+-    .line 66
+-    invoke-virtual {p0, p1, v2}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    .line 69
+-    new-instance p1, Ljava/io/OutputStreamWriter;
+-
+-    .line 70
+-    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getOutputStream()Ljava/io/OutputStream;
+-
+-    move-result-object v2
+-
+-    .line 69
+-    invoke-direct {p1, v2, v0}, Ljava/io/OutputStreamWriter;-><init>(Ljava/io/OutputStream;Ljava/lang/String;)V
+-
+-    .line 72
+-    invoke-virtual {v1}, Ljava/lang/StringBuffer;->toString()Ljava/lang/String;
+-
+-    move-result-object v1
+-
+-    invoke-virtual {p1, v1}, Ljava/io/OutputStreamWriter;->write(Ljava/lang/String;)V
+-
+-    .line 74
+-    invoke-virtual {p1}, Ljava/io/OutputStreamWriter;->flush()V
+-
+-    .line 76
+-    invoke-virtual {p1}, Ljava/io/OutputStreamWriter;->close()V
+-    :try_end_1
+-    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
+-
+-    goto :goto_3
+-
+-    :catch_0
+-    move-exception p1
+-
+-    goto :goto_2
+-
+-    :catch_1
+-    move-exception p0
+-
+-    move-object v6, p1
+-
+-    move-object p1, p0
+-
+-    move-object p0, v6
+-
+-    .line 80
+-    :goto_2
+-    invoke-virtual {p1}, Ljava/lang/Exception;->printStackTrace()V
+-
+-    .line 86
+-    :goto_3
+-    new-instance p1, Ljava/lang/StringBuffer;
+-
+-    invoke-direct {p1}, Ljava/lang/StringBuffer;-><init>()V
+-
+-    .line 90
+-    :try_start_2
+-    new-instance v1, Ljava/io/BufferedReader;
+-
+-    new-instance v2, Ljava/io/InputStreamReader;
+-
+-    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
+-
+-    move-result-object v3
+-
+-    invoke-direct {v2, v3, v0}, Ljava/io/InputStreamReader;-><init>(Ljava/io/InputStream;Ljava/lang/String;)V
+-
+-    invoke-direct {v1, v2}, Ljava/io/BufferedReader;-><init>(Ljava/io/Reader;)V
+-
+-    .line 94
+-    :goto_4
+-    invoke-virtual {v1}, Ljava/io/BufferedReader;->readLine()Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    if-nez v0, :cond_2
+-
+-    if-eqz p0, :cond_3
+-
+-    goto :goto_5
+-
+-    .line 96
+-    :cond_2
+-    invoke-virtual {p1, v0}, Ljava/lang/StringBuffer;->append(Ljava/lang/String;)Ljava/lang/StringBuffer;
+-
+-    .line 98
+-    const-string v0, "\n"
+-
+-    invoke-virtual {p1, v0}, Ljava/lang/StringBuffer;->append(Ljava/lang/String;)Ljava/lang/StringBuffer;
+-    :try_end_2
+-    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_2
+-    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+-
+-    goto :goto_4
+-
+-    :catchall_0
+-    move-exception p1
+-
+-    goto :goto_6
+-
+-    :catch_2
+-    move-exception v0
+-
+-    .line 104
+-    :try_start_3
+-    invoke-virtual {v0}, Ljava/lang/Exception;->printStackTrace()V
+-    :try_end_3
+-    .catchall {:try_start_3 .. :try_end_3} :catchall_0
+-
+-    if-eqz p0, :cond_3
+-
+-    .line 109
+-    :goto_5
+-    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
+-
+-    .line 114
+-    :cond_3
+-    invoke-virtual {p1}, Ljava/lang/StringBuffer;->toString()Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    return-object p0
+-
+-    :goto_6
+-    if-eqz p0, :cond_4
+-
+-    .line 109
+-    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
+-
+-    .line 112
+-    :cond_4
+-    throw p1
++    return-object v0
+ .end method
+--- a/smali\com\talkweb\twOfflineSdk\TWHttpAsyncTask.smali
++++ b/smali\com\talkweb\twOfflineSdk\TWHttpAsyncTask.smali
+@@ -929,117 +929,11 @@
+ .end method
+ 
+ .method protected varargs doInBackground([Ljava/lang/Integer;)Ljava/lang/String;
+-    .locals 3
+-
+-    .line 81
+-    new-instance v0, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    const-string v1, "HttpAsyncTask is doInBackground:"
+-
+-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const/4 v1, 0x0
+-
+-    aget-object v2, p1, v1
+-
+-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    invoke-static {v0}, Lcom/talkweb/twOfflineSdk/tools/LogUtils;->i(Ljava/lang/String;)V
+-
+-    .line 82
+-    aget-object p1, p1, v1
+-
+-    invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
+-
+-    move-result p1
+-
+-    packed-switch p1, :pswitch_data_0
+-
+-    const-string p1, ""
+-
+-    return-object p1
+-
+-    .line 101
+-    :pswitch_0
+-    iget-object p1, p0, Lcom/talkweb/twOfflineSdk/TWHttpAsyncTask;->param:Ljava/lang/String;
+-
+-    invoke-static {p1}, Lcom/talkweb/twOfflineSdk/TWHttpAsyncTask;->getSigMobCallBackMsg(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    return-object p1
+-
+-    :pswitch_1
+-    :try_start_0
+-    const-string p1, "http://cert.talkyun.com.cn/ad-api/yun/queryData"
+-
+-    .line 93
+-    iget-object v0, p0, Lcom/talkweb/twOfflineSdk/TWHttpAsyncTask;->param:Ljava/lang/String;
+-
+-    invoke-static {p1, v0}, Lcom/talkweb/twOfflineSdk/TWHttpAsyncTask;->postReyunMsg(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object p1
+-    :try_end_0
+-    .catch Ljava/net/ConnectException; {:try_start_0 .. :try_end_0} :catch_0
+-
+-    return-object p1
+-
+-    :catch_0
+-    move-exception p1
+-
+-    .line 96
+-    invoke-virtual {p1}, Ljava/net/ConnectException;->printStackTrace()V
+-
+-    .line 99
+-    :pswitch_2
+-    iget-object p1, p0, Lcom/talkweb/twOfflineSdk/TWHttpAsyncTask;->param:Ljava/lang/String;
+-
+-    const-string v0, "https://dc.sigmob.cn/log"
+-
+-    invoke-static {v0, p1}, Lcom/talkweb/twOfflineSdk/TWHttpAsyncTask;->getSigMobPayMsg(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    return-object p1
+-
+-    .line 87
+-    :pswitch_3
+-    iget-object p1, p0, Lcom/talkweb/twOfflineSdk/TWHttpAsyncTask;->param:Ljava/lang/String;
+-
+-    const-string v0, "http://192.168.141.40:8080/ad-admin/pvztest/notice"
+-
+-    invoke-static {v0, p1}, Lcom/talkweb/twOfflineSdk/TWHttpAsyncTask;->getTestPayMsg(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    return-object p1
+-
+-    .line 85
+-    :pswitch_4
+-    iget-object p1, p0, Lcom/talkweb/twOfflineSdk/TWHttpAsyncTask;->param:Ljava/lang/String;
+-
+-    const-string v0, "http://adapi.talkyun.com.cn/ad-aggregation-api/ad/getOppo"
+-
+-    invoke-static {v0, p1}, Lcom/talkweb/twOfflineSdk/TWHttpAsyncTask;->getOrderMsg(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    return-object p1
+-
+-    :pswitch_data_0
+-    .packed-switch 0x3e9
+-        :pswitch_4
+-        :pswitch_3
+-        :pswitch_1
+-        :pswitch_2
+-        :pswitch_0
+-    .end packed-switch
++    .locals 1
++
++    const/4 v0, 0x0
++
++    return-object v0
+ .end method
+ 
+ .method protected bridge synthetic onPostExecute(Ljava/lang/Object;)V
+--- a/smali\com\talkweb\twOfflineSdk\TwOfflineSDK.smali
++++ b/smali\com\talkweb\twOfflineSdk\TwOfflineSDK.smali
+@@ -3344,47 +3344,19 @@
+ .end method
+ 
+ .method public static setAchievement(Ljava/lang/String;Lcom/talkweb/twOfflineSdk/callback/TwOfflineCallback;)V
+-    .locals 3
+-
+-    .line 1266
+-    sget-object v0, Lcom/talkweb/twOfflineSdk/TwOfflineSDK;->TAG:Ljava/lang/String;
+-
+-    new-instance v1, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    const-string v2, "\u8bbe\u7f6e\u7528\u6237\u6210\u5c31!achievementId:"
+-
+-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v2, "  callback:"
+-
+-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {p1}, Ljava/lang/Object;->toString()Ljava/lang/String;
+-
+-    move-result-object v2
+-
+-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v1
+-
+-    invoke-static {v0, v1}, Lcom/talkweb/twOfflineSdk/tools/LogUtils;->w(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    if-eqz p1, :cond_0
+-
+-    if-eqz p0, :cond_0
+-
+-    .line 1268
+-    sget-object v0, Lcom/talkweb/twOfflineSdk/TwOfflineSDK;->twOfflineSDK:Lcom/talkweb/twOfflineSdk/sdk/TwOfflineSDKImpl;
+-
+-    invoke-virtual {v0, p0, p1}, Lcom/talkweb/twOfflineSdk/sdk/TwOfflineSDKImpl;->setAchievement(Ljava/lang/String;Lcom/talkweb/twOfflineSdk/callback/TwOfflineCallback;)V
++    .locals 2
++
++    if-nez p1, :cond_0
++
++    return-void
+ 
+     :cond_0
++    const/4 v0, 0x5
++
++    const-string v1, ""
++
++    invoke-interface {p1, v0, v1}, Lcom/talkweb/twOfflineSdk/callback/TwOfflineCallback;->onResponse(ILjava/lang/String;)V
++
+     return-void
+ .end method
+ 
+@@ -3792,19 +3764,7 @@
+ .end method
+ 
+ .method public static uploadTracking(Landroid/app/Activity;Ljava/lang/String;)V
+-    .locals 2
+-
+-    .line 1292
+-    sget-object v0, Lcom/talkweb/twOfflineSdk/TwOfflineSDK;->TAG:Ljava/lang/String;
+-
+-    const-string v1, "\u4e0a\u4f20\u57cb\u70b9\u4fe1\u606f!"
+-
+-    invoke-static {v0, v1}, Lcom/talkweb/twOfflineSdk/tools/LogUtils;->w(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    .line 1294
+-    sget-object v0, Lcom/talkweb/twOfflineSdk/TwOfflineSDK;->twOfflineSDK:Lcom/talkweb/twOfflineSdk/sdk/TwOfflineSDKImpl;
+-
+-    invoke-virtual {v0, p0, p1}, Lcom/talkweb/twOfflineSdk/sdk/TwOfflineSDKImpl;->uploadTracking(Landroid/app/Activity;Ljava/lang/String;)V
++    .locals 0
+ 
+     return-void
+ .end method
+--- a/smali\com\talkweb\twOfflineSdk\net\HttpAsyncTask.smali
++++ b/smali\com\talkweb\twOfflineSdk\net\HttpAsyncTask.smali
+@@ -90,327 +90,11 @@
+ .end method
+ 
+ .method protected varargs doInBackground([Ljava/lang/Integer;)Ljava/lang/String;
+-    .locals 3
++    .locals 1
+ 
+-    .line 51
+-    new-instance v0, Ljava/lang/StringBuilder;
++    const/4 v0, 0x0
+ 
+-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    const-string v1, "HttpAsyncTask is doInBackground:"
+-
+-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const/4 v1, 0x0
+-
+-    aget-object v2, p1, v1
+-
+-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    invoke-static {v0}, Lcom/talkweb/twOfflineSdk/tools/LogUtils;->i(Ljava/lang/String;)V
+-
+-    .line 52
+-    invoke-static {}, Lcom/talkweb/twOfflineSdk/paycfg/TalkwebPayConfig;->getPayConfig()Lcom/talkweb/twOfflineSdk/bean/PayConfig;
+-
+-    move-result-object v0
+-
+-    invoke-virtual {v0}, Lcom/talkweb/twOfflineSdk/bean/PayConfig;->getApplicationId()Ljava/lang/String;
+-
+-    .line 53
+-    aget-object p1, p1, v1
+-
+-    invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
+-
+-    move-result p1
+-
+-    packed-switch p1, :pswitch_data_0
+-
+-    :pswitch_0
+-    const-string p1, "\u6ca1\u6709\u6b64\u8bf7\u6c42\uff01"
+-
+-    .line 113
+-    invoke-static {p1}, Lcom/talkweb/twOfflineSdk/tools/LogUtils;->w(Ljava/lang/String;)V
+-
+-    const/4 p1, 0x0
+-
+-    return-object p1
+-
+-    .line 111
+-    :pswitch_1
+-    iget-object p1, p0, Lcom/talkweb/twOfflineSdk/net/HttpAsyncTask;->mapParam:Ljava/util/HashMap;
+-
+-    invoke-static {p1}, Lcom/talkweb/twOfflineSdk/net/HttpUrlConnectionHelper;->queryOrder(Ljava/util/Map;)Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    return-object p1
+-
+-    .line 109
+-    :pswitch_2
+-    iget-object p1, p0, Lcom/talkweb/twOfflineSdk/net/HttpAsyncTask;->stringParam:Ljava/lang/String;
+-
+-    invoke-static {p1}, Lcom/talkweb/twOfflineSdk/net/HttpUrlConnectionHelper;->updateOrderInfo(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    return-object p1
+-
+-    .line 107
+-    :pswitch_3
+-    iget-object p1, p0, Lcom/talkweb/twOfflineSdk/net/HttpAsyncTask;->stringParam:Ljava/lang/String;
+-
+-    invoke-static {p1}, Lcom/talkweb/twOfflineSdk/net/HttpUrlConnectionHelper;->toLogTga(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    return-object p1
+-
+-    .line 104
+-    :pswitch_4
+-    iget-object p1, p0, Lcom/talkweb/twOfflineSdk/net/HttpAsyncTask;->mapParam:Ljava/util/HashMap;
+-
+-    const-string v0, "http://cert.talkyun.com.cn/ad-api/cert/abtest"
+-
+-    invoke-static {p1, v0}, Lcom/talkweb/twOfflineSdk/net/HttpUrlConnectionHelper;->uploadDevice(Ljava/util/HashMap;Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    return-object p1
+-
+-    .line 101
+-    :pswitch_5
+-    iget-object p1, p0, Lcom/talkweb/twOfflineSdk/net/HttpAsyncTask;->mapParam:Ljava/util/HashMap;
+-
+-    const-string v0, "http://cert.talkyun.com.cn/ad-api/cert/updateuserinfo"
+-
+-    invoke-static {p1, v0}, Lcom/talkweb/twOfflineSdk/net/HttpUrlConnectionHelper;->uploadDevice(Ljava/util/HashMap;Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    return-object p1
+-
+-    .line 99
+-    :pswitch_6
+-    iget-object p1, p0, Lcom/talkweb/twOfflineSdk/net/HttpAsyncTask;->mapParam:Ljava/util/HashMap;
+-
+-    invoke-static {p1}, Lcom/talkweb/twOfflineSdk/net/HttpUrlConnectionHelper;->getOrderQuery(Ljava/util/HashMap;)Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    return-object p1
+-
+-    .line 97
+-    :pswitch_7
+-    iget-object p1, p0, Lcom/talkweb/twOfflineSdk/net/HttpAsyncTask;->stringParam:Ljava/lang/String;
+-
+-    invoke-static {p1}, Lcom/talkweb/twOfflineSdk/net/HttpUrlConnectionHelper;->getUserOpenId(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    return-object p1
+-
+-    .line 95
+-    :pswitch_8
+-    iget-object p1, p0, Lcom/talkweb/twOfflineSdk/net/HttpAsyncTask;->mapParam:Ljava/util/HashMap;
+-
+-    invoke-static {p1}, Lcom/talkweb/twOfflineSdk/net/HttpUrlConnectionHelper;->sendPhoneNumber(Ljava/util/Map;)Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    return-object p1
+-
+-    .line 80
+-    :pswitch_9
+-    iget-object p1, p0, Lcom/talkweb/twOfflineSdk/net/HttpAsyncTask;->mapParam:Ljava/util/HashMap;
+-
+-    const-string v0, "http://cert.talkyun.com.cn/ad-api/cert/updatebehaviorCert"
+-
+-    invoke-static {v0, p1}, Lcom/talkweb/twOfflineSdk/net/HttpUrlConnectionHelper;->sendToServer(Ljava/lang/String;Ljava/util/HashMap;)V
+-
+-    const-string p1, ""
+-
+-    return-object p1
+-
+-    .line 77
+-    :pswitch_a
+-    iget-object p1, p0, Lcom/talkweb/twOfflineSdk/net/HttpAsyncTask;->mapParam:Ljava/util/HashMap;
+-
+-    const-string v0, "http://cert.talkyun.com.cn/ad-api/cert/sendCert"
+-
+-    invoke-static {v0, p1}, Lcom/talkweb/twOfflineSdk/net/HttpUrlConnectionHelper;->getNewVerify(Ljava/lang/String;Ljava/util/HashMap;)Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    return-object p1
+-
+-    .line 87
+-    :pswitch_b
+-    iget-object p1, p0, Lcom/talkweb/twOfflineSdk/net/HttpAsyncTask;->mapParam:Ljava/util/HashMap;
+-
+-    invoke-static {p1}, Lcom/talkweb/twOfflineSdk/net/HttpUrlConnectionHelper;->getQueryAuthentication(Ljava/util/Map;)Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    return-object p1
+-
+-    .line 85
+-    :pswitch_c
+-    iget-object p1, p0, Lcom/talkweb/twOfflineSdk/net/HttpAsyncTask;->stringParam:Ljava/lang/String;
+-
+-    const-string v0, "https://pvz2androidtga.talkyun.com.cn/pvz2h5logs/tologs"
+-
+-    invoke-static {p1, v0}, Lcom/talkweb/twOfflineSdk/net/HttpUrlConnectionHelper;->uploadInfoTGA(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    return-object p1
+-
+-    .line 93
+-    :pswitch_d
+-    iget-object p1, p0, Lcom/talkweb/twOfflineSdk/net/HttpAsyncTask;->stringParam:Ljava/lang/String;
+-
+-    invoke-static {p1}, Lcom/talkweb/twOfflineSdk/net/HttpUrlConnectionHelper;->sendGetRequest(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    return-object p1
+-
+-    .line 89
+-    :pswitch_e
+-    iget-object p1, p0, Lcom/talkweb/twOfflineSdk/net/HttpAsyncTask;->stringParam:Ljava/lang/String;
+-
+-    invoke-static {p1}, Lcom/talkweb/twOfflineSdk/net/HttpUrlConnectionHelper;->getApkVersionCode(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    return-object p1
+-
+-    .line 58
+-    :pswitch_f
+-    iget-object p1, p0, Lcom/talkweb/twOfflineSdk/net/HttpAsyncTask;->mapParam:Ljava/util/HashMap;
+-
+-    sget-object v0, Lcom/talkweb/twOfflineSdk/net/RequestUrl;->UPLOAD_ABTEST_URL:Ljava/lang/String;
+-
+-    invoke-static {p1, v0}, Lcom/talkweb/twOfflineSdk/net/HttpUrlConnectionHelper;->uploadAbtest(Ljava/util/HashMap;Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    return-object p1
+-
+-    .line 83
+-    :pswitch_10
+-    iget-object p1, p0, Lcom/talkweb/twOfflineSdk/net/HttpAsyncTask;->stringParam:Ljava/lang/String;
+-
+-    invoke-static {p1}, Lcom/talkweb/twOfflineSdk/net/HttpUrlConnectionHelper;->getUploadUInfo(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    return-object p1
+-
+-    .line 74
+-    :pswitch_11
+-    iget-object p1, p0, Lcom/talkweb/twOfflineSdk/net/HttpAsyncTask;->stringParam:Ljava/lang/String;
+-
+-    invoke-static {p1}, Lcom/talkweb/twOfflineSdk/net/HttpUrlConnectionHelper;->getVerify(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    return-object p1
+-
+-    .line 69
+-    :pswitch_12
+-    iget-object p1, p0, Lcom/talkweb/twOfflineSdk/net/HttpAsyncTask;->mapParam:Ljava/util/HashMap;
+-
+-    invoke-static {p1}, Lcom/talkweb/twOfflineSdk/net/HttpUrlConnectionHelper;->redeem(Ljava/util/HashMap;)Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    return-object p1
+-
+-    .line 67
+-    :pswitch_13
+-    iget-object p1, p0, Lcom/talkweb/twOfflineSdk/net/HttpAsyncTask;->mapParam:Ljava/util/HashMap;
+-
+-    invoke-static {p1}, Lcom/talkweb/twOfflineSdk/net/HttpUrlConnectionHelper;->twCacheGet(Ljava/util/HashMap;)Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    return-object p1
+-
+-    .line 65
+-    :pswitch_14
+-    iget-object p1, p0, Lcom/talkweb/twOfflineSdk/net/HttpAsyncTask;->mapParam:Ljava/util/HashMap;
+-
+-    invoke-static {p1}, Lcom/talkweb/twOfflineSdk/net/HttpUrlConnectionHelper;->twCacheSet(Ljava/util/HashMap;)Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    return-object p1
+-
+-    .line 63
+-    :pswitch_15
+-    iget-object p1, p0, Lcom/talkweb/twOfflineSdk/net/HttpAsyncTask;->stringParam:Ljava/lang/String;
+-
+-    invoke-static {p1}, Lcom/talkweb/twOfflineSdk/net/HttpUrlConnectionHelper;->getTwpayFile(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    return-object p1
+-
+-    .line 61
+-    :pswitch_16
+-    invoke-static {}, Lcom/talkweb/twOfflineSdk/net/HttpUrlConnectionHelper;->getTwpayVersion()Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    return-object p1
+-
+-    .line 55
+-    :pswitch_17
+-    iget-object p1, p0, Lcom/talkweb/twOfflineSdk/net/HttpAsyncTask;->stringParam:Ljava/lang/String;
+-
+-    sget-object v0, Lcom/talkweb/twOfflineSdk/net/RequestUrl;->UPLOAD_RECORD_URL:Ljava/lang/String;
+-
+-    invoke-static {p1, v0}, Lcom/talkweb/twOfflineSdk/net/HttpUrlConnectionHelper;->uploadRecord(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    return-object p1
+-
+-    :pswitch_data_0
+-    .packed-switch 0x1
+-        :pswitch_17
+-        :pswitch_16
+-        :pswitch_15
+-        :pswitch_14
+-        :pswitch_13
+-        :pswitch_12
+-        :pswitch_0
+-        :pswitch_11
+-        :pswitch_10
+-        :pswitch_11
+-        :pswitch_f
+-        :pswitch_e
+-        :pswitch_d
+-        :pswitch_d
+-        :pswitch_c
+-        :pswitch_b
+-        :pswitch_a
+-        :pswitch_9
+-        :pswitch_d
+-        :pswitch_8
+-        :pswitch_7
+-        :pswitch_6
+-        :pswitch_5
+-        :pswitch_4
+-        :pswitch_3
+-        :pswitch_2
+-        :pswitch_1
+-    .end packed-switch
++    return-object v0
+ .end method
+ 
+ .method protected bridge synthetic onPostExecute(Ljava/lang/Object;)V
+--- a/smali\com\talkweb\twOfflineSdk\net\HttpUrlConnectionHelper.smali
++++ b/smali\com\talkweb\twOfflineSdk\net\HttpUrlConnectionHelper.smali
+@@ -893,267 +893,17 @@
+ .end method
+ 
+ .method public static sendGetRequest(Ljava/lang/String;)Ljava/lang/String;
+-    .locals 3
+-
+-    .line 175
+-    new-instance v0, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    const-string v1, "sendGetRequest url:"
+-
+-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    invoke-static {v0}, Lcom/talkweb/twOfflineSdk/tools/LogUtils;->i(Ljava/lang/String;)V
+-
+-    .line 177
+-    invoke-static {p0}, Lcom/talkweb/twutil/StringUtils;->isStrValid(Ljava/lang/String;)Z
+-
+-    move-result v0
+-
+-    if-nez v0, :cond_0
+-
+-    const-string v0, "sendPostRequest params is not correct"
+-
+-    .line 178
+-    invoke-static {v0}, Lcom/talkweb/twOfflineSdk/tools/LogUtils;->e(Ljava/lang/String;)V
+-
+-    :cond_0
++    .locals 1
++
+     const/4 v0, 0x0
+ 
+-    .line 182
+-    :try_start_0
+-    new-instance v1, Ljava/net/URL;
+-
+-    invoke-direct {v1, p0}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
+-
+-    .line 184
+-    invoke-virtual {v1}, Ljava/net/URL;->openConnection()Ljava/net/URLConnection;
+-
+-    move-result-object p0
+-
+-    check-cast p0, Ljava/net/HttpURLConnection;
+-
+-    .line 186
+-    sget v1, Lcom/talkweb/twOfflineSdk/net/HttpUrlConnectionHelper;->CONNECTION_TIMEOUT_TIME:I
+-
+-    invoke-virtual {p0, v1}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
+-
+-    .line 188
+-    sget v1, Lcom/talkweb/twOfflineSdk/net/HttpUrlConnectionHelper;->SO_TIMEOUT_TIME:I
+-
+-    invoke-virtual {p0, v1}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
+-
+-    const/4 v1, 0x1
+-
+-    .line 190
+-    invoke-virtual {p0, v1}, Ljava/net/HttpURLConnection;->setUseCaches(Z)V
+-
+-    const-string v1, "GET"
+-
+-    .line 192
+-    invoke-virtual {p0, v1}, Ljava/net/HttpURLConnection;->setRequestMethod(Ljava/lang/String;)V
+-
+-    const-string v1, "Content-Type"
+-
+-    const-string v2, "application/json"
+-
+-    .line 195
+-    invoke-virtual {p0, v1, v2}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    .line 199
+-    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->connect()V
+-
+-    .line 201
+-    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getResponseCode()I
+-
+-    move-result v1
+-
+-    const/16 v2, 0xc8
+-
+-    if-ne v1, v2, :cond_1
+-
+-    .line 204
+-    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
+-
+-    move-result-object p0
+-
+-    .line 203
+-    invoke-static {p0}, Lcom/talkweb/twOfflineSdk/net/HttpUrlConnectionHelper;->streamToString(Ljava/io/InputStream;)Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    .line 205
+-    new-instance v1, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    const-string v2, "Get\u65b9\u5f0f\u8bf7\u6c42\u6210\u529f\uff0cresult--->"
+-
+-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v1
+-
+-    invoke-static {v1}, Lcom/talkweb/twOfflineSdk/tools/LogUtils;->i(Ljava/lang/String;)V
+-
+-    return-object p0
+-
+-    :cond_1
+-    const-string v1, "Get\u65b9\u5f0f\u8bf7\u6c42\u5931\u8d25"
+-
+-    .line 208
+-    invoke-static {v1}, Lcom/talkweb/twOfflineSdk/tools/LogUtils;->i(Ljava/lang/String;)V
+-
+-    .line 212
+-    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
+-    :try_end_0
+-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+-
+     return-object v0
+-
+-    :catch_0
+-    move-exception p0
+-
+-    .line 215
+-    invoke-virtual {p0}, Ljava/lang/Exception;->printStackTrace()V
+-
+-    return-object v0
+ .end method
+ 
+ .method public static sendGetRequest(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+-    .locals 3
+-
+-    .line 255
+-    invoke-static {p0}, Lcom/talkweb/twutil/StringUtils;->isStrValid(Ljava/lang/String;)Z
+-
+-    move-result v0
+-
+-    if-nez v0, :cond_0
+-
+-    const-string v0, "sendPostRequest params is not correct"
+-
+-    .line 256
+-    invoke-static {v0}, Lcom/talkweb/twOfflineSdk/tools/LogUtils;->e(Ljava/lang/String;)V
+-
+-    :cond_0
++    .locals 1
++
+     const/4 v0, 0x0
+-
+-    .line 260
+-    :try_start_0
+-    new-instance v1, Ljava/net/URL;
+-
+-    invoke-direct {v1, p0}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
+-
+-    .line 262
+-    invoke-virtual {v1}, Ljava/net/URL;->openConnection()Ljava/net/URLConnection;
+-
+-    move-result-object p0
+-
+-    check-cast p0, Ljava/net/HttpURLConnection;
+-
+-    .line 264
+-    sget v1, Lcom/talkweb/twOfflineSdk/net/HttpUrlConnectionHelper;->CONNECTION_TIMEOUT_TIME:I
+-
+-    invoke-virtual {p0, v1}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
+-
+-    .line 266
+-    sget v1, Lcom/talkweb/twOfflineSdk/net/HttpUrlConnectionHelper;->SO_TIMEOUT_TIME:I
+-
+-    invoke-virtual {p0, v1}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
+-
+-    const/4 v1, 0x1
+-
+-    .line 268
+-    invoke-virtual {p0, v1}, Ljava/net/HttpURLConnection;->setUseCaches(Z)V
+-
+-    const-string v1, "GET"
+-
+-    .line 270
+-    invoke-virtual {p0, v1}, Ljava/net/HttpURLConnection;->setRequestMethod(Ljava/lang/String;)V
+-
+-    const-string v1, "Content-Type"
+-
+-    const-string v2, "application/json"
+-
+-    .line 273
+-    invoke-virtual {p0, v1, v2}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    const-string v1, "appId"
+-
+-    .line 276
+-    sget-object v2, Lcom/talkweb/twOfflineSdk/ui/TwVerifyNoteDialog;->appId:Ljava/lang/String;
+-
+-    invoke-virtual {p0, v1, v2}, Ljava/net/HttpURLConnection;->addRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    const-string v1, "bizId"
+-
+-    .line 277
+-    sget-object v2, Lcom/talkweb/twOfflineSdk/ui/TwVerifyNoteDialog;->bizId:Ljava/lang/String;
+-
+-    invoke-virtual {p0, v1, v2}, Ljava/net/HttpURLConnection;->addRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    const-string v1, "timestamps"
+-
+-    .line 278
+-    invoke-virtual {p0, v1, p1}, Ljava/net/HttpURLConnection;->addRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    const-string p1, "sign"
+-
+-    .line 279
+-    invoke-virtual {p0, p1, p2}, Ljava/net/HttpURLConnection;->addRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    .line 281
+-    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->connect()V
+-
+-    .line 283
+-    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getResponseCode()I
+-
+-    move-result p1
+-
+-    const/16 p2, 0xc8
+-
+-    if-ne p1, p2, :cond_1
+-
+-    .line 286
+-    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
+-
+-    move-result-object p0
+-
+-    .line 285
+-    invoke-static {p0}, Lcom/talkweb/twOfflineSdk/net/HttpUrlConnectionHelper;->streamToString(Ljava/io/InputStream;)Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    return-object p0
+-
+-    :cond_1
+-    const-string p1, "Get\u65b9\u5f0f\u8bf7\u6c42\u5931\u8d25"
+-
+-    .line 290
+-    invoke-static {p1}, Lcom/talkweb/twOfflineSdk/tools/LogUtils;->i(Ljava/lang/String;)V
+-
+-    .line 294
+-    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
+-    :try_end_0
+-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+-
+-    return-object v0
+-
+-    :catch_0
+-    move-exception p0
+-
+-    .line 297
+-    invoke-virtual {p0}, Ljava/lang/Exception;->printStackTrace()V
+ 
+     return-object v0
+ .end method
+@@ -1276,477 +1026,19 @@
+ .end method
+ 
+ .method public static sendPostRequest(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+-    .locals 4
+-
+-    .line 128
+-    invoke-static {p0}, Lcom/talkweb/twutil/StringUtils;->isStrValid(Ljava/lang/String;)Z
+-
+-    move-result v0
+-
+-    if-eqz v0, :cond_0
+-
+-    invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
+-
+-    move-result v0
+-
+-    if-eqz v0, :cond_1
+-
+-    :cond_0
+-    const-string v0, "sendPostRequest params is not correct"
+-
+-    .line 129
+-    invoke-static {v0}, Lcom/talkweb/twOfflineSdk/tools/LogUtils;->e(Ljava/lang/String;)V
+-
+-    .line 131
+-    :cond_1
+-    new-instance v0, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    .line 135
+-    :try_start_0
+-    new-instance v1, Ljava/net/URL;
+-
+-    invoke-direct {v1, p0}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
+-
+-    .line 136
+-    invoke-virtual {v1}, Ljava/net/URL;->openConnection()Ljava/net/URLConnection;
+-
+-    move-result-object p0
+-
+-    check-cast p0, Ljava/net/HttpURLConnection;
+-
+-    const-string v1, "POST"
+-
+-    .line 137
+-    invoke-virtual {p0, v1}, Ljava/net/HttpURLConnection;->setRequestMethod(Ljava/lang/String;)V
+-
+-    const-string v1, "Accept"
+-
+-    const-string v2, "application/json"
+-
+-    .line 138
+-    invoke-virtual {p0, v1, v2}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    const/4 v1, 0x1
+-
+-    .line 140
+-    invoke-virtual {p0, v1}, Ljava/net/HttpURLConnection;->setDoInput(Z)V
+-
+-    .line 142
+-    invoke-virtual {p0, v1}, Ljava/net/HttpURLConnection;->setDoOutput(Z)V
+-
+-    .line 143
+-    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getOutputStream()Ljava/io/OutputStream;
+-
+-    move-result-object v1
+-
+-    .line 144
+-    invoke-virtual {p1}, Ljava/lang/String;->toString()Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    invoke-virtual {p1}, Ljava/lang/String;->getBytes()[B
+-
+-    move-result-object p1
+-
+-    invoke-virtual {v1, p1}, Ljava/io/OutputStream;->write([B)V
+-
+-    .line 145
+-    invoke-virtual {v1}, Ljava/io/OutputStream;->flush()V
+-
+-    .line 146
+-    invoke-virtual {v1}, Ljava/io/OutputStream;->close()V
+-
+-    .line 150
+-    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getResponseCode()I
+-
+-    move-result p1
+-
+-    const/16 v1, 0xc8
+-
+-    if-eq p1, v1, :cond_2
+-
+-    .line 151
+-    new-instance p1, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    const-string v1, "Post\u65b9\u5f0f\u8bf7\u6c42\u5931\u8d25 code:"
+-
+-    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getResponseCode()I
+-
+-    move-result v1
+-
+-    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    invoke-static {p1}, Lcom/talkweb/twOfflineSdk/tools/LogUtils;->i(Ljava/lang/String;)V
+-
+-    .line 155
+-    :cond_2
+-    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
+-
+-    move-result-object p0
+-
+-    const/16 p1, 0x400
+-
+-    new-array p1, p1, [B
+-
+-    .line 158
+-    :goto_0
+-    invoke-virtual {p0, p1}, Ljava/io/InputStream;->read([B)I
+-
+-    move-result v1
+-
+-    const/4 v2, -0x1
+-
+-    if-eq v1, v2, :cond_3
+-
+-    .line 159
+-    new-instance v2, Ljava/lang/String;
+-
+-    const/4 v3, 0x0
+-
+-    invoke-direct {v2, p1, v3, v1}, Ljava/lang/String;-><init>([BII)V
+-
+-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-    :try_end_0
+-    .catch Ljava/net/MalformedURLException; {:try_start_0 .. :try_end_0} :catch_1
+-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+-
+-    goto :goto_0
+-
+-    :catch_0
+-    move-exception p0
+-
+-    .line 165
+-    invoke-virtual {p0}, Ljava/io/IOException;->printStackTrace()V
+-
+-    goto :goto_1
+-
+-    :catch_1
+-    move-exception p0
+-
+-    .line 163
+-    invoke-virtual {p0}, Ljava/net/MalformedURLException;->printStackTrace()V
+-
+-    .line 167
+-    :cond_3
+-    :goto_1
+-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    return-object p0
++    .locals 1
++
++    const/4 v0, 0x0
++
++    return-object v0
+ .end method
+ 
+ .method public static sendPostRequest(Ljava/lang/String;Ljava/util/Map;)Ljava/lang/String;
+-    .locals 5
+-    .annotation system Ldalvik/annotation/Signature;
+-        value = {
+-            "(",
+-            "Ljava/lang/String;",
+-            "Ljava/util/Map<",
+-            "Ljava/lang/String;",
+-            "Ljava/lang/String;",
+-            ">;)",
+-            "Ljava/lang/String;"
+-        }
+-    .end annotation
+-
+-    .line 63
+-    new-instance v0, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    const-string v1, "sendPostRequest httpUrl:"
+-
+-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    invoke-static {v0}, Lcom/talkweb/twOfflineSdk/tools/LogUtils;->i(Ljava/lang/String;)V
+-
+-    .line 65
+-    invoke-static {p0}, Lcom/talkweb/twutil/StringUtils;->isStrValid(Ljava/lang/String;)Z
+-
+-    move-result v0
+-
+-    if-eqz v0, :cond_0
+-
+-    invoke-interface {p1}, Ljava/util/Map;->isEmpty()Z
+-
+-    move-result v0
+-
+-    if-eqz v0, :cond_1
+-
+-    :cond_0
+-    const-string v0, "sendPostRequest params is not correct"
+-
+-    .line 66
+-    invoke-static {v0}, Lcom/talkweb/twOfflineSdk/tools/LogUtils;->e(Ljava/lang/String;)V
+-
+-    .line 68
+-    :cond_1
+-    new-instance v0, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    .line 70
+-    :try_start_0
+-    new-instance v1, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    .line 71
+-    invoke-interface {p1}, Ljava/util/Map;->entrySet()Ljava/util/Set;
+-
+-    move-result-object p1
+-
+-    invoke-interface {p1}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+-
+-    move-result-object p1
+-
+-    :goto_0
+-    invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z
+-
+-    move-result v2
+-    :try_end_0
+-    .catch Ljava/net/MalformedURLException; {:try_start_0 .. :try_end_0} :catch_1
+-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+-
+-    const-string v3, "&"
+-
+-    if-eqz v2, :cond_2
+-
+-    :try_start_1
+-    invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+-
+-    move-result-object v2
+-
+-    check-cast v2, Ljava/util/Map$Entry;
+-
+-    .line 72
+-    invoke-interface {v2}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+-
+-    move-result-object v4
+-
+-    check-cast v4, Ljava/lang/String;
+-
+-    invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v4, "="
+-
+-    .line 73
+-    invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    .line 74
+-    invoke-interface {v2}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+-
+-    move-result-object v2
+-
+-    check-cast v2, Ljava/lang/String;
+-
+-    invoke-virtual {v2}, Ljava/lang/String;->toString()Ljava/lang/String;
+-
+-    move-result-object v2
+-
+-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    .line 75
+-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    goto :goto_0
+-
+-    .line 77
+-    :cond_2
+-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->length()I
+-
+-    move-result p1
+-
+-    if-lez p1, :cond_3
+-
+-    .line 78
+-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->lastIndexOf(Ljava/lang/String;)I
+-
+-    move-result p1
+-
+-    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->deleteCharAt(I)Ljava/lang/StringBuilder;
+-
+-    .line 82
+-    :cond_3
+-    new-instance p1, Ljava/net/URL;
+-
+-    invoke-direct {p1, p0}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
+-
+-    .line 83
+-    invoke-virtual {p1}, Ljava/net/URL;->openConnection()Ljava/net/URLConnection;
+-
+-    move-result-object p0
+-
+-    check-cast p0, Ljava/net/HttpURLConnection;
+-
+-    const-string p1, "POST"
+-
+-    .line 84
+-    invoke-virtual {p0, p1}, Ljava/net/HttpURLConnection;->setRequestMethod(Ljava/lang/String;)V
+-
+-    const-string p1, "Accept"
+-
+-    const-string v2, "application/json"
+-
+-    .line 85
+-    invoke-virtual {p0, p1, v2}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    const/4 p1, 0x1
+-
+-    .line 87
+-    invoke-virtual {p0, p1}, Ljava/net/HttpURLConnection;->setDoInput(Z)V
+-
+-    .line 89
+-    invoke-virtual {p0, p1}, Ljava/net/HttpURLConnection;->setDoOutput(Z)V
+-
+-    .line 90
+-    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getOutputStream()Ljava/io/OutputStream;
+-
+-    move-result-object p1
+-
+-    .line 91
+-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v1
+-
+-    invoke-virtual {v1}, Ljava/lang/String;->getBytes()[B
+-
+-    move-result-object v1
+-
+-    invoke-virtual {p1, v1}, Ljava/io/OutputStream;->write([B)V
+-
+-    .line 92
+-    invoke-virtual {p1}, Ljava/io/OutputStream;->flush()V
+-
+-    .line 93
+-    invoke-virtual {p1}, Ljava/io/OutputStream;->close()V
+-
+-    .line 97
+-    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getResponseCode()I
+-
+-    move-result p1
+-
+-    const/16 v1, 0xc8
+-
+-    if-eq p1, v1, :cond_4
+-
+-    .line 98
+-    new-instance p1, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    const-string v1, "Post\u65b9\u5f0f\u8bf7\u6c42\u5931\u8d25 code:"
+-
+-    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getResponseCode()I
+-
+-    move-result v1
+-
+-    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    invoke-static {p1}, Lcom/talkweb/twOfflineSdk/tools/LogUtils;->i(Ljava/lang/String;)V
+-
+-    .line 102
+-    :cond_4
+-    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
+-
+-    move-result-object p0
+-
+-    const/16 p1, 0x400
+-
+-    new-array p1, p1, [B
+-
+-    .line 105
+-    :goto_1
+-    invoke-virtual {p0, p1}, Ljava/io/InputStream;->read([B)I
+-
+-    move-result v1
+-
+-    const/4 v2, -0x1
+-
+-    if-eq v1, v2, :cond_5
+-
+-    .line 106
+-    new-instance v2, Ljava/lang/String;
+-
+-    const/4 v3, 0x0
+-
+-    invoke-direct {v2, p1, v3, v1}, Ljava/lang/String;-><init>([BII)V
+-
+-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    goto :goto_1
+-
+-    .line 108
+-    :cond_5
+-    new-instance p0, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    const-string p1, "post\u65b9\u5f0f\u8bf7\u6c42\u6210\u529f\uff0cresult--->"
+-
+-    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    invoke-static {p0}, Lcom/talkweb/twOfflineSdk/tools/LogUtils;->i(Ljava/lang/String;)V
+-    :try_end_1
+-    .catch Ljava/net/MalformedURLException; {:try_start_1 .. :try_end_1} :catch_1
+-    .catch Ljava/io/IOException; {:try_start_1 .. :try_end_1} :catch_0
+-
+-    goto :goto_2
+-
+-    :catch_0
+-    move-exception p0
+-
+-    .line 112
+-    invoke-virtual {p0}, Ljava/io/IOException;->printStackTrace()V
+-
+-    goto :goto_2
+-
+-    :catch_1
+-    move-exception p0
+-
+-    .line 110
+-    invoke-virtual {p0}, Ljava/net/MalformedURLException;->printStackTrace()V
+-
+-    .line 114
+-    :goto_2
+-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    return-object p0
++    .locals 1
++
++    const/4 v0, 0x0
++
++    return-object v0
+ .end method
+ 
+ .method public static sendToServer(Ljava/lang/String;Ljava/util/HashMap;)V
+--- a/smali\com\talkweb\twOfflineSdk\paycfg\TalkwebPayConfig.smali
++++ b/smali\com\talkweb\twOfflineSdk\paycfg\TalkwebPayConfig.smali
+@@ -239,17 +239,11 @@
+ .method public static parsePayConfig(Landroid/content/Context;Lcom/talkweb/twOfflineSdk/callback/SyncTwpayCallback;)V
+     .locals 0
+ 
+-    .line 182
+-    new-instance p0, Lcom/talkweb/twOfflineSdk/paycfg/TwpayManager;
+-
+-    invoke-direct {p0, p1}, Lcom/talkweb/twOfflineSdk/paycfg/TwpayManager;-><init>(Lcom/talkweb/twOfflineSdk/callback/SyncTwpayCallback;)V
+-
+-    .line 183
+-    invoke-virtual {p0}, Lcom/talkweb/twOfflineSdk/paycfg/TwpayManager;->setTwPayConfig()V
+-
+-    .line 184
+-    invoke-virtual {p0}, Lcom/talkweb/twOfflineSdk/paycfg/TwpayManager;->syncTwpay()V
+-
++    if-eqz p1, :cond_0
++
++    invoke-interface {p1}, Lcom/talkweb/twOfflineSdk/callback/SyncTwpayCallback;->syncFinished()V
++
++    :cond_0
+     return-void
+ .end method
+ 
+--- a/smali\com\talkweb\twOfflineSdk\sdk\TwOfflineSDKImpl.smali
++++ b/smali\com\talkweb\twOfflineSdk\sdk\TwOfflineSDKImpl.smali
+@@ -4016,12 +4016,7 @@
+ .end method
+ 
+ .method public uploadTracking(Landroid/app/Activity;Ljava/lang/String;)V
+-    .locals 1
+-
+-    const/4 v0, 0x0
+-
+-    .line 2128
+-    invoke-static {p1, p2, v0}, Lcom/talkweb/twutil/TgaPointUtil;->BuryingPoin(Landroid/app/Activity;Ljava/lang/String;Lcom/talkweb/network/ApiCallback;)V
++    .locals 0
+ 
+     return-void
+ .end method
+--- a/smali\com\talkweb\twOfflineSdk\tools\BuryingPointUtil.smali
++++ b/smali\com\talkweb\twOfflineSdk\tools\BuryingPointUtil.smali
+@@ -42,429 +42,13 @@
+ .end method
+ 
+ .method public static BuryingPoin(Landroid/app/Activity;Ljava/lang/String;)V
+-    .locals 8
+-
+-    const-string v0, "twOfflinePay.xml"
+-
+-    const-string v1, "channelId"
+-
+-    .line 37
+-    invoke-static {p0, v0, v1}, Lcom/talkweb/twOfflineSdk/tools/Tools;->getValueFromAssetsByParamName(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    .line 40
+-    invoke-static {}, Lcom/talkweb/twOfflineSdk/tools/BuryingPointUtil;->RandomString()V
+-
+-    .line 41
+-    invoke-static {}, Lcom/talkweb/twOfflineSdk/tools/BuryingPointUtil;->timeStamp()V
+-
+-    .line 42
+-    invoke-static {p0}, Lcom/talkweb/twOfflineSdk/tools/NetTools;->getNetworkState(Landroid/content/Context;)Ljava/lang/String;
+-
+-    move-result-object v1
+-
+-    .line 43
+-    new-instance v2, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    sget-object v3, Landroid/os/Build;->BRAND:Ljava/lang/String;
+-
+-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    sget-object v3, Landroid/os/Build;->MODEL:Ljava/lang/String;
+-
+-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v2
+-
+-    .line 45
+-    new-instance v3, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    invoke-static {p0}, Lcom/talkweb/twOfflineSdk/tools/DeviceUtil;->getAppProcessName(Landroid/content/Context;)Ljava/lang/String;
+-
+-    move-result-object v4
+-
+-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v4, "_"
+-
+-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v3
+-
+-    .line 46
+-    invoke-static {p0}, Lcom/talkweb/twOfflineSdk/tools/DeviceUtil;->getVersionName(Landroid/content/Context;)Ljava/lang/String;
+-
+-    move-result-object v4
+-
+-    const-string v5, "userid"
+-
+-    .line 47
+-    invoke-static {v5, p0}, Lcom/talkweb/twOfflineSdk/tools/Tools;->getData(Ljava/lang/String;Landroid/content/Context;)Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    .line 48
+-    new-instance v5, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    sget-object v6, Lcom/talkweb/twOfflineSdk/tools/BuryingPointUtil;->formattedTime:Ljava/lang/String;
+-
+-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v6, "|"
+-
+-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    sget-object v7, Lcom/talkweb/twOfflineSdk/tools/BuryingPointUtil;->key:Ljava/lang/String;
+-
+-    invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v7, "|Android|"
+-
+-    invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    sget-object v7, Lcom/talkweb/twOfflineSdk/tools/BuryingPointUtil;->randomString:Ljava/lang/String;
+-
+-    invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    sget-object v7, Lcom/talkweb/twOfflineSdk/tools/BuryingPointUtil;->randomString:Ljava/lang/String;
+-
+-    invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    sget-object v7, Lcom/talkweb/twOfflineSdk/tools/BuryingPointUtil;->randomString:Ljava/lang/String;
+-
+-    invoke-virtual {v5, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v5, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v3, "||"
+-
+-    invoke-virtual {v5, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v5, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    sget-object v3, Lcom/talkweb/twOfflineSdk/tools/BuryingPointUtil;->secretKey:Ljava/lang/String;
+-
+-    invoke-virtual {v5, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v5, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v5, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    sget-object v0, Lcom/talkweb/twOfflineSdk/tools/BuryingPointUtil;->randomString:Ljava/lang/String;
+-
+-    invoke-virtual {v5, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    sget-wide v3, Lcom/talkweb/twOfflineSdk/tools/BuryingPointUtil;->tiemSpace:D
+-
+-    invoke-virtual {v5, v3, v4}, Ljava/lang/StringBuilder;->append(D)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v5, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v5, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v5, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    .line 50
+-    new-instance v0, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    const-string v1, "\u57cb\u70b9\uff1a"
+-
+-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    invoke-static {p1}, Lcom/talkweb/twOfflineSdk/tools/LogUtils;->e(Ljava/lang/String;)V
+-
+-    .line 51
+-    new-instance p1, Lorg/json/JSONObject;
+-
+-    invoke-direct {p1}, Lorg/json/JSONObject;-><init>()V
+-
+-    :try_start_0
+-    const-string v0, "key"
+-
+-    .line 53
+-    sget-object v1, Lcom/talkweb/twOfflineSdk/tools/BuryingPointUtil;->key:Ljava/lang/String;
+-
+-    invoke-virtual {p1, v0, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+-
+-    const-string v0, "message"
+-
+-    .line 54
+-    invoke-virtual {p1, v0, p0}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+-    :try_end_0
+-    .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_0
+-
+-    goto :goto_0
+-
+-    :catch_0
+-    move-exception p0
+-
+-    .line 56
+-    invoke-virtual {p0}, Lorg/json/JSONException;->printStackTrace()V
+-
+-    :goto_0
+-    const/16 p0, 0x19
+-
+-    .line 59
+-    invoke-virtual {p1}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    new-instance v0, Lcom/talkweb/twOfflineSdk/tools/BuryingPointUtil$1;
+-
+-    invoke-direct {v0}, Lcom/talkweb/twOfflineSdk/tools/BuryingPointUtil$1;-><init>()V
+-
+-    .line 58
+-    invoke-static {p0, p1, v0}, Lcom/talkweb/twOfflineSdk/net/HttpAsyncTaskUtil;->doRequest(ILjava/lang/String;Lcom/talkweb/twOfflineSdk/callback/HttpTaskCallback;)V
++    .locals 0
+ 
+     return-void
+ .end method
+ 
+ .method public static BuryingPoinexit(Landroid/app/Activity;Ljava/lang/String;Lcom/talkweb/twOfflineSdk/callback/HttpTaskCallback;)V
+-    .locals 9
+-
+-    const-string v0, "twOfflinePay.xml"
+-
+-    const-string v1, "channelId"
+-
+-    .line 75
+-    invoke-static {p0, v0, v1}, Lcom/talkweb/twOfflineSdk/tools/Tools;->getValueFromAssetsByParamName(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    .line 78
+-    invoke-static {}, Lcom/talkweb/twOfflineSdk/tools/BuryingPointUtil;->RandomString()V
+-
+-    .line 79
+-    invoke-static {}, Lcom/talkweb/twOfflineSdk/tools/BuryingPointUtil;->timeStamp()V
+-
+-    .line 80
+-    invoke-static {p0}, Lcom/talkweb/twOfflineSdk/tools/NetTools;->getNetworkState(Landroid/content/Context;)Ljava/lang/String;
+-
+-    move-result-object v1
+-
+-    .line 81
+-    new-instance v2, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    sget-object v3, Landroid/os/Build;->BRAND:Ljava/lang/String;
+-
+-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    sget-object v3, Landroid/os/Build;->MODEL:Ljava/lang/String;
+-
+-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v2
+-
+-    .line 82
+-    invoke-static {p0}, Lcom/talkweb/twOfflineSdk/tools/Tools;->getAndroidId(Landroid/content/Context;)Ljava/lang/String;
+-
+-    move-result-object v3
+-
+-    .line 83
+-    new-instance v4, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    invoke-static {p0}, Lcom/talkweb/twOfflineSdk/tools/DeviceUtil;->getAppProcessName(Landroid/content/Context;)Ljava/lang/String;
+-
+-    move-result-object v5
+-
+-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v5, "_"
+-
+-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v4
+-
+-    .line 84
+-    invoke-static {p0}, Lcom/talkweb/twOfflineSdk/tools/DeviceUtil;->getVersionName(Landroid/content/Context;)Ljava/lang/String;
+-
+-    move-result-object v5
+-
+-    const-string v6, "userid"
+-
+-    .line 85
+-    invoke-static {v6, p0}, Lcom/talkweb/twOfflineSdk/tools/Tools;->getData(Ljava/lang/String;Landroid/content/Context;)Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    .line 86
+-    new-instance v6, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    sget-object v7, Lcom/talkweb/twOfflineSdk/tools/BuryingPointUtil;->formattedTime:Ljava/lang/String;
+-
+-    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v7, "|"
+-
+-    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    sget-object v8, Lcom/talkweb/twOfflineSdk/tools/BuryingPointUtil;->key:Ljava/lang/String;
+-
+-    invoke-virtual {v6, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v8, "|Android|"
+-
+-    invoke-virtual {v6, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v6, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v6, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v6, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v6, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v3, "||"
+-
+-    invoke-virtual {v6, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v6, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    sget-object v3, Lcom/talkweb/twOfflineSdk/tools/BuryingPointUtil;->secretKey:Ljava/lang/String;
+-
+-    invoke-virtual {v6, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v6, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v6, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    sget-object p1, Lcom/talkweb/twOfflineSdk/tools/BuryingPointUtil;->randomString:Ljava/lang/String;
+-
+-    invoke-virtual {v6, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    sget-wide v3, Lcom/talkweb/twOfflineSdk/tools/BuryingPointUtil;->tiemSpace:D
+-
+-    invoke-virtual {v6, v3, v4}, Ljava/lang/StringBuilder;->append(D)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v6, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v6, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v6, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v6, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v6}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    .line 89
+-    new-instance p1, Lorg/json/JSONObject;
+-
+-    invoke-direct {p1}, Lorg/json/JSONObject;-><init>()V
+-
+-    :try_start_0
+-    const-string v0, "key"
+-
+-    .line 91
+-    sget-object v1, Lcom/talkweb/twOfflineSdk/tools/BuryingPointUtil;->key:Ljava/lang/String;
+-
+-    invoke-virtual {p1, v0, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+-
+-    const-string v0, "message"
+-
+-    .line 92
+-    invoke-virtual {p1, v0, p0}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+-    :try_end_0
+-    .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_0
+-
+-    goto :goto_0
+-
+-    :catch_0
+-    move-exception p0
+-
+-    .line 94
+-    invoke-virtual {p0}, Lorg/json/JSONException;->printStackTrace()V
+-
+-    :goto_0
+-    const/16 p0, 0x19
+-
+-    .line 97
+-    invoke-virtual {p1}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    .line 96
+-    invoke-static {p0, p1, p2}, Lcom/talkweb/twOfflineSdk/net/HttpAsyncTaskUtil;->doRequest(ILjava/lang/String;Lcom/talkweb/twOfflineSdk/callback/HttpTaskCallback;)V
++    .locals 0
+ 
+     return-void
+ .end method
+@@ -536,190 +120,7 @@
+ .end method
+ 
+ .method public static UserInfoToTga(Landroid/app/Activity;)V
+-    .locals 10
+-
+-    const-string v0, "twOfflinePay.xml"
+-
+-    const-string v1, "channelId"
+-
+-    .line 143
+-    invoke-static {p0, v0, v1}, Lcom/talkweb/twOfflineSdk/tools/Tools;->getValueFromAssetsByParamName(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v1
+-
+-    .line 144
+-    invoke-static {}, Lcom/talkweb/twOfflineSdk/tools/BuryingPointUtil;->timeStamp()V
+-
+-    .line 145
+-    invoke-static {p0}, Lcom/talkweb/twOfflineSdk/tools/NetTools;->getNetworkState(Landroid/content/Context;)Ljava/lang/String;
+-
+-    .line 146
+-    new-instance v2, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    sget-object v3, Landroid/os/Build;->BRAND:Ljava/lang/String;
+-
+-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    sget-object v3, Landroid/os/Build;->MODEL:Ljava/lang/String;
+-
+-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v2
+-
+-    .line 147
+-    invoke-static {p0}, Lcom/talkweb/twOfflineSdk/tools/Tools;->getAndroidId(Landroid/content/Context;)Ljava/lang/String;
+-
+-    move-result-object v3
+-
+-    .line 148
+-    invoke-static {p0}, Lcom/talkweb/twOfflineSdk/tools/DeviceUtil;->getAppProcessName(Landroid/content/Context;)Ljava/lang/String;
+-
+-    move-result-object v4
+-
+-    .line 149
+-    invoke-static {p0}, Lcom/talkweb/twOfflineSdk/tools/DeviceUtil;->getAppVersionInfo(Landroid/content/Context;)Ljava/lang/String;
+-
+-    move-result-object v5
+-
+-    const-string v6, "userid"
+-
+-    .line 150
+-    invoke-static {v6, p0}, Lcom/talkweb/twOfflineSdk/tools/Tools;->getData(Ljava/lang/String;Landroid/content/Context;)Ljava/lang/String;
+-
+-    move-result-object v6
+-
+-    .line 151
+-    invoke-static {p0}, Lcom/talkweb/twOfflineSdk/tools/Tools;->getChannelUserId(Landroid/content/Context;)Ljava/lang/String;
+-
+-    move-result-object v7
+-
+-    const-string v8, "channelSdkVersion"
+-
+-    .line 152
+-    invoke-static {p0, v0, v8}, Lcom/talkweb/twOfflineSdk/tools/Tools;->getValueFromAssetsByParamName(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    .line 153
+-    new-instance v0, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    sget-object v8, Lcom/talkweb/twOfflineSdk/tools/BuryingPointUtil;->formattedTime:Ljava/lang/String;
+-
+-    invoke-virtual {v0, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v8, "|"
+-
+-    invoke-virtual {v0, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    sget-object v9, Lcom/talkweb/twOfflineSdk/tools/BuryingPointUtil;->UserInfo_key:Ljava/lang/String;
+-
+-    invoke-virtual {v0, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v9, "|Android|"
+-
+-    invoke-virtual {v0, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v3, "||"
+-
+-    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    .line 154
+-    new-instance v0, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    const-string v1, "\u4e0a\u4f20\u690d\u7269\u5927\u6218\u50f5\u5c38\u7528\u6237\u4fe1\u606f2 UserInfoToTga param\uff1a"
+-
+-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    invoke-static {v0}, Lcom/talkweb/twOfflineSdk/tools/LogUtils;->i(Ljava/lang/String;)V
+-
+-    .line 155
+-    new-instance v0, Lorg/json/JSONObject;
+-
+-    invoke-direct {v0}, Lorg/json/JSONObject;-><init>()V
+-
+-    :try_start_0
+-    const-string v1, "key"
+-
+-    .line 157
+-    sget-object v2, Lcom/talkweb/twOfflineSdk/tools/BuryingPointUtil;->UserInfo_key:Ljava/lang/String;
+-
+-    invoke-virtual {v0, v1, v2}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+-
+-    const-string v1, "message"
+-
+-    .line 158
+-    invoke-virtual {v0, v1, p0}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+-    :try_end_0
+-    .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_0
+-
+-    goto :goto_0
+-
+-    :catch_0
+-    move-exception p0
+-
+-    .line 160
+-    invoke-virtual {p0}, Lorg/json/JSONException;->printStackTrace()V
+-
+-    :goto_0
+-    const/16 p0, 0x19
+-
+-    .line 163
+-    invoke-virtual {v0}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    new-instance v1, Lcom/talkweb/twOfflineSdk/tools/BuryingPointUtil$2;
+-
+-    invoke-direct {v1}, Lcom/talkweb/twOfflineSdk/tools/BuryingPointUtil$2;-><init>()V
+-
+-    .line 162
+-    invoke-static {p0, v0, v1}, Lcom/talkweb/twOfflineSdk/net/HttpAsyncTaskUtil;->doRequest(ILjava/lang/String;Lcom/talkweb/twOfflineSdk/callback/HttpTaskCallback;)V
++    .locals 0
+ 
+     return-void
+ .end method
+@@ -775,184 +176,7 @@
+ .end method
+ 
+ .method public static payFlow(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+-    .locals 6
+-
+-    .line 179
+-    invoke-static {p0}, Lcom/talkweb/twOfflineSdk/tools/Tools;->getChannelUserId(Landroid/content/Context;)Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    .line 180
+-    invoke-static {}, Lcom/talkweb/twOfflineSdk/tools/BuryingPointUtil;->getDataTime()V
+-
+-    const-string v1, "userid"
+-
+-    .line 181
+-    invoke-static {v1, p0}, Lcom/talkweb/twOfflineSdk/tools/Tools;->getData(Ljava/lang/String;Landroid/content/Context;)Ljava/lang/String;
+-
+-    move-result-object v1
+-
+-    .line 182
+-    invoke-static {}, Lcom/talkweb/twOfflineSdk/TwOfflineSDK;->getDeviceId()Ljava/lang/String;
+-
+-    move-result-object v2
+-
+-    .line 183
+-    invoke-static {p0}, Lcom/talkweb/twOfflineSdk/tools/DeviceUtil;->getAppProcessName(Landroid/content/Context;)Ljava/lang/String;
+-
+-    move-result-object v3
+-
+-    .line 184
+-    new-instance v4, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v3, "_"
+-
+-    invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v3, "twOfflinePay.xml"
+-
+-    const-string v5, "channelId"
+-
+-    invoke-static {p0, v3, v5}, Lcom/talkweb/twOfflineSdk/tools/Tools;->getValueFromAssetsByParamName(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    invoke-virtual {v4, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    .line 185
+-    new-instance v3, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    sget-object v4, Lcom/talkweb/twOfflineSdk/tools/BuryingPointUtil;->current_time:Ljava/lang/String;
+-
+-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v4, "|"
+-
+-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    sget-object v5, Lcom/talkweb/twOfflineSdk/tools/BuryingPointUtil;->payKey:Ljava/lang/String;
+-
+-    invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v5, "|Android|"
+-
+-    invoke-virtual {v3, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v3, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    sget-object p0, Lcom/talkweb/twOfflineSdk/tools/BuryingPointUtil;->current_time:Ljava/lang/String;
+-
+-    invoke-virtual {v3, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string p0, "|||"
+-
+-    invoke-virtual {v3, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v3, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v3, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v3, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v3, p4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v3, p5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    .line 187
+-    new-instance p1, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    const-string p2, "\u57cb\u70b9\uff1a"
+-
+-    invoke-virtual {p1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    invoke-static {p1}, Lcom/talkweb/twOfflineSdk/tools/LogUtils;->e(Ljava/lang/String;)V
+-
+-    .line 188
+-    new-instance p1, Lorg/json/JSONObject;
+-
+-    invoke-direct {p1}, Lorg/json/JSONObject;-><init>()V
+-
+-    :try_start_0
+-    const-string p2, "key"
+-
+-    .line 190
+-    sget-object p3, Lcom/talkweb/twOfflineSdk/tools/BuryingPointUtil;->payKey:Ljava/lang/String;
+-
+-    invoke-virtual {p1, p2, p3}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+-
+-    const-string p2, "message"
+-
+-    .line 191
+-    invoke-virtual {p1, p2, p0}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+-    :try_end_0
+-    .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_0
+-
+-    goto :goto_0
+-
+-    :catch_0
+-    move-exception p0
+-
+-    .line 193
+-    invoke-virtual {p0}, Lorg/json/JSONException;->printStackTrace()V
+-
+-    :goto_0
+-    const/16 p0, 0x19
+-
+-    .line 196
+-    invoke-virtual {p1}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    new-instance p2, Lcom/talkweb/twOfflineSdk/tools/BuryingPointUtil$3;
+-
+-    invoke-direct {p2}, Lcom/talkweb/twOfflineSdk/tools/BuryingPointUtil$3;-><init>()V
+-
+-    .line 195
+-    invoke-static {p0, p1, p2}, Lcom/talkweb/twOfflineSdk/net/HttpAsyncTaskUtil;->doRequest(ILjava/lang/String;Lcom/talkweb/twOfflineSdk/callback/HttpTaskCallback;)V
++    .locals 0
+ 
+     return-void
+ .end method
+--- a/smali\com\talkweb\twutil\TgaPointUtil.smali
++++ b/smali\com\talkweb\twutil\TgaPointUtil.smali
+@@ -54,229 +54,7 @@
+ .end method
+ 
+ .method public static BuryingPoin(Landroid/app/Activity;Ljava/lang/String;Lcom/talkweb/network/ApiCallback;)V
+-    .locals 13
+-    .annotation system Ldalvik/annotation/Signature;
+-        value = {
+-            "(",
+-            "Landroid/app/Activity;",
+-            "Ljava/lang/String;",
+-            "Lcom/talkweb/network/ApiCallback<",
+-            "Ljava/lang/Object;",
+-            ">;)V"
+-        }
+-    .end annotation
+-
+-    const-string v0, "twOfflinePay.xml"
+-
+-    const-string v1, "channelId"
+-
+-    .line 113
+-    invoke-static {p0, v0, v1}, Lcom/talkweb/twutil/AssetsUtil;->getFileFromAssets(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    sput-object v0, Lcom/talkweb/twutil/TgaPointUtil;->mChanelId:Ljava/lang/String;
+-
+-    const-string v0, "userid"
+-
+-    .line 115
+-    invoke-static {v0, p0}, Lcom/talkweb/twutil/SharedPreferencesUtil;->getData(Ljava/lang/String;Landroid/content/Context;)Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    .line 116
+-    invoke-static {}, Lcom/talkweb/twutil/TgaPointUtil;->RandomString()V
+-
+-    .line 117
+-    invoke-static {}, Lcom/talkweb/twutil/TgaPointUtil;->timeStamp()V
+-
+-    .line 118
+-    invoke-static {p0}, Lcom/talkweb/twutil/NetTools;->getNetworkState(Landroid/content/Context;)Ljava/lang/String;
+-
+-    move-result-object v1
+-
+-    .line 119
+-    new-instance v2, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    sget-object v3, Landroid/os/Build;->BRAND:Ljava/lang/String;
+-
+-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    sget-object v3, Landroid/os/Build;->MODEL:Ljava/lang/String;
+-
+-    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v2
+-
+-    .line 120
+-    invoke-static {p0}, Lcom/talkweb/twutil/DeviceUtil;->getAppProcessName(Landroid/content/Context;)Ljava/lang/String;
+-
+-    move-result-object v3
+-
+-    .line 121
+-    invoke-static {p0}, Lcom/talkweb/twutil/DeviceUtil;->getVersionName(Landroid/content/Context;)Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    .line 122
+-    new-instance v4, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    sget-object v5, Lcom/talkweb/twutil/TgaPointUtil;->formattedTime:Ljava/lang/String;
+-
+-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v5, "|"
+-
+-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v6, "10999"
+-
+-    invoke-virtual {v4, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v7, "|Android|"
+-
+-    invoke-virtual {v4, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    sget-object v7, Lcom/talkweb/twutil/TgaPointUtil;->randomString:Ljava/lang/String;
+-
+-    invoke-virtual {v4, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    sget-object v7, Lcom/talkweb/twutil/TgaPointUtil;->randomString:Ljava/lang/String;
+-
+-    invoke-virtual {v4, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    sget-object v7, Lcom/talkweb/twutil/TgaPointUtil;->randomString:Ljava/lang/String;
+-
+-    invoke-virtual {v4, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v3, "_"
+-
+-    invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    sget-object v3, Lcom/talkweb/twutil/TgaPointUtil;->mChanelId:Ljava/lang/String;
+-
+-    invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v3, "||"
+-
+-    invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v4, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    sget-object p0, Lcom/talkweb/twutil/TgaPointUtil;->secretKey:Ljava/lang/String;
+-
+-    invoke-virtual {v4, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v4, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    sget-object p0, Lcom/talkweb/twutil/TgaPointUtil;->mChanelId:Ljava/lang/String;
+-
+-    invoke-virtual {v4, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    sget-object p0, Lcom/talkweb/twutil/TgaPointUtil;->randomString:Ljava/lang/String;
+-
+-    invoke-virtual {v4, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    sget-wide v7, Lcom/talkweb/twutil/TgaPointUtil;->tiemSpace:D
+-
+-    invoke-virtual {v4, v7, v8}, Ljava/lang/StringBuilder;->append(D)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v4, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v4, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v4, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    .line 124
+-    new-instance v0, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    const-string v1, "\u57cb\u70b9\uff1a"
+-
+-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    const-string v0, "TgaPointUtil"
+-
+-    invoke-static {v0, p1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    .line 126
+-    new-instance v9, Ljava/util/HashMap;
+-
+-    invoke-direct {v9}, Ljava/util/HashMap;-><init>()V
+-
+-    const-string p1, "key"
+-
+-    .line 127
+-    invoke-interface {v9, p1, v6}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+-
+-    const-string p1, "message"
+-
+-    .line 128
+-    invoke-interface {v9, p1, p0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+-
+-    if-nez p2, :cond_0
+-
+-    .line 130
+-    invoke-static {}, Lcom/talkweb/twutil/TgaPointUtil;->defaultTgaCallback()Lcom/talkweb/network/ApiCallback;
+-
+-    move-result-object p2
+-
+-    :cond_0
+-    move-object v12, p2
+-
+-    .line 132
+-    invoke-static {}, Lcom/talkweb/twutil/TgaPointUtil;->getApiClient()Lcom/talkweb/network/ApiClient;
+-
+-    move-result-object v7
+-
+-    const/4 v10, 0x0
+-
+-    const-class v11, Ljava/lang/Object;
+-
+-    const-string v8, "pvz2h5logs/tologs"
+-
+-    invoke-virtual/range {v7 .. v12}, Lcom/talkweb/network/ApiClient;->post(Ljava/lang/String;Ljava/lang/Object;Ljava/util/Map;Ljava/lang/Class;Lcom/talkweb/network/ApiCallback;)Lcom/talkweb/network/model/Call;
++    .locals 0
+ 
+     return-void
+ .end method
+@@ -348,153 +126,7 @@
+ .end method
+ 
+ .method public static UserInfoFormTga(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+-    .locals 9
+-
+-    const-string v0, "twOfflinePay.xml"
+-
+-    const-string v1, "channelId"
+-
+-    .line 260
+-    invoke-static {p0, v0, v1}, Lcom/talkweb/twutil/AssetsUtil;->getFileFromAssets(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v1
+-
+-    const-string v2, "userid"
+-
+-    .line 261
+-    invoke-static {v2, p0}, Lcom/talkweb/twutil/SharedPreferencesUtil;->getData(Ljava/lang/String;Landroid/content/Context;)Ljava/lang/String;
+-
+-    move-result-object v2
+-
+-    .line 262
+-    invoke-static {}, Lcom/talkweb/twutil/TgaPointUtil;->timeStamp()V
+-
+-    .line 263
+-    new-instance v3, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    sget-object v4, Landroid/os/Build;->BRAND:Ljava/lang/String;
+-
+-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    sget-object v4, Landroid/os/Build;->MODEL:Ljava/lang/String;
+-
+-    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v3
+-
+-    .line 264
+-    invoke-static {p0}, Lcom/talkweb/twutil/DeviceUtil;->getAppProcessName(Landroid/content/Context;)Ljava/lang/String;
+-
+-    move-result-object v4
+-
+-    .line 265
+-    invoke-static {p0}, Lcom/talkweb/twutil/DeviceUtil;->getAppVersionInfo(Landroid/content/Context;)Ljava/lang/String;
+-
+-    move-result-object v5
+-
+-    const-string v6, "channelSdkVersion"
+-
+-    .line 266
+-    invoke-static {p0, v0, v6}, Lcom/talkweb/twutil/AssetsUtil;->getFileFromAssets(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    .line 267
+-    new-instance v0, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    sget-object v6, Lcom/talkweb/twutil/TgaPointUtil;->formattedTime:Ljava/lang/String;
+-
+-    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v6, "|"
+-
+-    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v7, "10998"
+-
+-    invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v8, "|Android|"
+-
+-    invoke-virtual {v0, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string p1, "||"
+-
+-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    .line 268
+-    new-instance v2, Ljava/util/HashMap;
+-
+-    invoke-direct {v2}, Ljava/util/HashMap;-><init>()V
+-
+-    const-string p1, "key"
+-
+-    .line 269
+-    invoke-interface {v2, p1, v7}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+-
+-    const-string p1, "message"
+-
+-    .line 270
+-    invoke-interface {v2, p1, p0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+-
+-    .line 271
+-    invoke-static {}, Lcom/talkweb/twutil/TgaPointUtil;->getApiClient()Lcom/talkweb/network/ApiClient;
+-
+-    move-result-object v0
+-
+-    const-class v4, Ljava/lang/Object;
+-
+-    invoke-static {}, Lcom/talkweb/twutil/TgaPointUtil;->defaultTgaCallback()Lcom/talkweb/network/ApiCallback;
+-
+-    move-result-object v5
+-
+-    const-string v1, "pvz2h5logs/tologs"
+-
+-    const/4 v3, 0x0
+-
+-    invoke-virtual/range {v0 .. v5}, Lcom/talkweb/network/ApiClient;->post(Ljava/lang/String;Ljava/lang/Object;Ljava/util/Map;Ljava/lang/Class;Lcom/talkweb/network/ApiCallback;)Lcom/talkweb/network/model/Call;
++    .locals 0
+ 
+     return-void
+ .end method
+@@ -658,418 +290,49 @@
+ .end method
+ 
+ .method public static payFlow(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+-    .locals 6
+-
+-    .line 276
+-    invoke-static {}, Lcom/talkweb/twutil/TgaPointUtil;->getDataTime()V
+-
+-    .line 277
+-    invoke-static {p0}, Lcom/talkweb/twutil/DeviceUtil;->getAppProcessName(Landroid/content/Context;)Ljava/lang/String;
+-
+-    move-result-object v1
+-
+-    const-string v2, "userid"
+-
+-    .line 278
+-    invoke-static {v2, p0}, Lcom/talkweb/twutil/SharedPreferencesUtil;->getData(Ljava/lang/String;Landroid/content/Context;)Ljava/lang/String;
+-
+-    move-result-object v2
+-
+-    .line 279
+-    new-instance v3, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v1, "_"
+-
+-    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v1, "twOfflinePay.xml"
+-
+-    const-string v4, "channelId"
+-
+-    invoke-static {p0, v1, v4}, Lcom/talkweb/twutil/AssetsUtil;->getFileFromAssets(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    .line 280
+-    new-instance v1, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    sget-object v3, Lcom/talkweb/twutil/TgaPointUtil;->current_time:Ljava/lang/String;
+-
+-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v3, "|"
+-
+-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v4, "10996"
+-
+-    invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v5, "|Android|"
+-
+-    invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v1, p7}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v1, p6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    sget-object v0, Lcom/talkweb/twutil/TgaPointUtil;->current_time:Ljava/lang/String;
+-
+-    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v0, "|||"
+-
+-    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v1, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v1, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v1, p4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v1, p5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    .line 282
+-    new-instance v1, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    const-string v2, "\u57cb\u70b9\uff1a"
+-
+-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v1
+-
+-    const-string v2, "TgaPointUtil"
+-
+-    invoke-static {v2, v1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+-
+-    .line 283
+-    new-instance v1, Ljava/util/HashMap;
+-
+-    invoke-direct {v1}, Ljava/util/HashMap;-><init>()V
+-
+-    const-string v2, "key"
+-
+-    .line 284
+-    invoke-interface {v1, v2, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+-
+-    const-string v2, "message"
+-
+-    .line 285
+-    invoke-interface {v1, v2, v0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+-
+-    .line 286
+-    invoke-static {}, Lcom/talkweb/twutil/TgaPointUtil;->getApiClient()Lcom/talkweb/network/ApiClient;
+-
+-    move-result-object v0
+-
+-    const-class v2, Ljava/lang/Object;
+-
+-    invoke-static {}, Lcom/talkweb/twutil/TgaPointUtil;->defaultTgaCallback()Lcom/talkweb/network/ApiCallback;
+-
+-    move-result-object v3
+-
+-    const-string v4, "pvz2h5logs/tologs"
+-
+-    const/4 v5, 0x0
+-
+-    move-object p0, v0
+-
+-    move-object p1, v4
+-
+-    move-object p2, v1
+-
+-    move-object p3, v5
+-
+-    move-object p4, v2
+-
+-    move-object p5, v3
+-
+-    invoke-virtual/range {p0 .. p5}, Lcom/talkweb/network/ApiClient;->post(Ljava/lang/String;Ljava/lang/Object;Ljava/util/Map;Ljava/lang/Class;Lcom/talkweb/network/ApiCallback;)Lcom/talkweb/network/model/Call;
++    .locals 0
+ 
+     return-void
+ .end method
+ 
+ .method public static reportBindPhone(Landroid/app/Activity;Ljava/lang/String;)V
+-    .locals 1
+-
+-    const/4 v0, 0x2
+-
+-    .line 193
+-    invoke-static {p0, v0, p1}, Lcom/talkweb/twutil/TgaPointUtil;->secondLockFormTga(Landroid/app/Activity;ILjava/lang/String;)V
++    .locals 0
+ 
+     return-void
+ .end method
+ 
+ .method public static reportChangePhone(Landroid/app/Activity;Ljava/lang/String;)V
+-    .locals 1
+-
+-    const/4 v0, 0x3
+-
+-    .line 198
+-    invoke-static {p0, v0, p1}, Lcom/talkweb/twutil/TgaPointUtil;->secondLockFormTga(Landroid/app/Activity;ILjava/lang/String;)V
++    .locals 0
+ 
+     return-void
+ .end method
+ 
+ .method public static reportLocked(Landroid/app/Activity;Ljava/lang/String;)V
+-    .locals 1
+-
+-    const/4 v0, 0x7
+-
+-    .line 213
+-    invoke-static {p0, v0, p1}, Lcom/talkweb/twutil/TgaPointUtil;->secondLockFormTga(Landroid/app/Activity;ILjava/lang/String;)V
++    .locals 0
+ 
+     return-void
+ .end method
+ 
+ .method public static reportSetPassword(Landroid/app/Activity;Ljava/lang/String;)V
+-    .locals 1
+-
+-    const/4 v0, 0x4
+-
+-    .line 203
+-    invoke-static {p0, v0, p1}, Lcom/talkweb/twutil/TgaPointUtil;->secondLockFormTga(Landroid/app/Activity;ILjava/lang/String;)V
++    .locals 0
+ 
+     return-void
+ .end method
+ 
+ .method public static reportSwitch(Landroid/app/Activity;Ljava/lang/String;)V
+-    .locals 1
+-
+-    const/4 v0, 0x1
+-
+-    .line 188
+-    invoke-static {p0, v0, p1}, Lcom/talkweb/twutil/TgaPointUtil;->secondLockFormTga(Landroid/app/Activity;ILjava/lang/String;)V
++    .locals 0
+ 
+     return-void
+ .end method
+ 
+ .method public static reportVerifyResult(Landroid/app/Activity;Ljava/lang/String;)V
+-    .locals 1
+-
+-    const/4 v0, 0x6
+-
+-    .line 208
+-    invoke-static {p0, v0, p1}, Lcom/talkweb/twutil/TgaPointUtil;->secondLockFormTga(Landroid/app/Activity;ILjava/lang/String;)V
++    .locals 0
+ 
+     return-void
+ .end method
+ 
+ .method public static secondLockFormTga(Landroid/app/Activity;ILjava/lang/String;)V
+-    .locals 10
+-
+-    .line 159
+-    invoke-static {}, Lcom/talkweb/twutil/TgaPointUtil;->RandomString()V
+-
+-    .line 160
+-    invoke-static {}, Lcom/talkweb/twutil/TgaPointUtil;->timeStamp()V
+-
+-    .line 163
+-    invoke-static {}, Lcom/talkweb/twutil/TgaPointUtil;->getDataTime()V
+-
+-    .line 164
+-    invoke-static {p0}, Lcom/talkweb/twutil/DeviceUtil;->getAppProcessName(Landroid/content/Context;)Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    .line 165
+-    invoke-static {p0}, Lcom/talkweb/twutil/DeviceUtil;->getAppVersion(Landroid/content/Context;)Ljava/lang/String;
+-
+-    move-result-object v1
+-
+-    .line 166
+-    invoke-static {p0}, Lcom/talkweb/twutil/SharedPreferencesUtil;->getChannelUserId(Landroid/content/Context;)Ljava/lang/String;
+-
+-    move-result-object v2
+-
+-    .line 167
+-    new-instance v3, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v0, "_"
+-
+-    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v0, "twOfflinePay.xml"
+-
+-    const-string v4, "channelId"
+-
+-    invoke-static {p0, v0, v4}, Lcom/talkweb/twutil/AssetsUtil;->getFileFromAssets(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    sput-object v0, Lcom/talkweb/twutil/TgaPointUtil;->mChanelId:Ljava/lang/String;
+-
+-    const-string v0, "userid"
+-
+-    .line 168
+-    invoke-static {v0, p0}, Lcom/talkweb/twutil/SharedPreferencesUtil;->getData(Ljava/lang/String;Landroid/content/Context;)Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    .line 169
+-    new-instance v0, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+-
+-    const-string p1, "|"
+-
+-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    if-nez p2, :cond_0
+-
+-    const-string p2, ""
+-
+-    :cond_0
+-    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object p2
+-
+-    .line 170
+-    new-instance v0, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    sget-object v3, Lcom/talkweb/twutil/TgaPointUtil;->current_time:Ljava/lang/String;
+-
+-    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v3, "10177"
+-
+-    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v4, "|Android|"
+-
+-    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    sget-object v4, Lcom/talkweb/twutil/TgaPointUtil;->randomString:Ljava/lang/String;
+-
+-    invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    sget-object p0, Lcom/talkweb/twutil/TgaPointUtil;->mChanelId:Ljava/lang/String;
+-
+-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    sget-object p0, Lcom/talkweb/twutil/TgaPointUtil;->current_time:Ljava/lang/String;
+-
+-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string p0, "||"
+-
+-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    .line 178
+-    new-instance v6, Ljava/util/HashMap;
+-
+-    invoke-direct {v6}, Ljava/util/HashMap;-><init>()V
+-
+-    const-string p1, "key"
+-
+-    .line 179
+-    invoke-interface {v6, p1, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+-
+-    const-string p1, "message"
+-
+-    .line 180
+-    invoke-interface {v6, p1, p0}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+-
+-    .line 181
+-    invoke-static {}, Lcom/talkweb/twutil/TgaPointUtil;->getApiClient()Lcom/talkweb/network/ApiClient;
+-
+-    move-result-object v4
+-
+-    const/4 v7, 0x0
+-
+-    const-class v8, Ljava/lang/Object;
+-
+-    invoke-static {}, Lcom/talkweb/twutil/TgaPointUtil;->defaultTgaCallback()Lcom/talkweb/network/ApiCallback;
+-
+-    move-result-object v9
+-
+-    const-string v5, "pvz2h5logs/tologs"
+-
+-    invoke-virtual/range {v4 .. v9}, Lcom/talkweb/network/ApiClient;->post(Ljava/lang/String;Ljava/lang/Object;Ljava/util/Map;Ljava/lang/Class;Lcom/talkweb/network/ApiCallback;)Lcom/talkweb/network/model/Call;
++    .locals 0
+ 
+     return-void
+ .end method
+--- a/smali_classes2\com\talkweb\twgame\net\HttpAsyncTask.smali
++++ b/smali_classes2\com\talkweb\twgame\net\HttpAsyncTask.smali
+@@ -90,124 +90,11 @@
+ .end method
+ 
+ .method protected varargs doInBackground([Ljava/lang/Integer;)Ljava/lang/String;
+-    .locals 3
++    .locals 1
+ 
+-    .line 46
+-    new-instance v0, Ljava/lang/StringBuilder;
++    const/4 v0, 0x0
+ 
+-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    const-string v1, "HttpAsyncTask is doInBackground:"
+-
+-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const/4 v1, 0x0
+-
+-    aget-object v2, p1, v1
+-
+-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    invoke-static {v0}, Lcom/talkweb/twgame/tools/LogUtils;->i(Ljava/lang/String;)V
+-
+-    .line 47
+-    aget-object p1, p1, v1
+-
+-    invoke-virtual {p1}, Ljava/lang/Integer;->intValue()I
+-
+-    move-result p1
+-
+-    const/4 v0, 0x2
+-
+-    if-eq p1, v0, :cond_1
+-
+-    const/4 v0, 0x3
+-
+-    if-eq p1, v0, :cond_0
+-
+-    packed-switch p1, :pswitch_data_0
+-
+-    const-string p1, "\u6ca1\u6709\u6b64\u8bf7\u6c42\uff01"
+-
+-    .line 71
+-    invoke-static {p1}, Lcom/talkweb/twgame/tools/LogUtils;->w(Ljava/lang/String;)V
+-
+-    const/4 p1, 0x0
+-
+-    return-object p1
+-
+-    .line 69
+-    :pswitch_0
+-    iget-object p1, p0, Lcom/talkweb/twgame/net/HttpAsyncTask;->param:Ljava/lang/String;
+-
+-    invoke-static {p1}, Lcom/talkweb/twgame/net/RequestHelper;->uploadLogs(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    return-object p1
+-
+-    .line 67
+-    :pswitch_1
+-    iget-object p1, p0, Lcom/talkweb/twgame/net/HttpAsyncTask;->mapParam:Ljava/util/Map;
+-
+-    invoke-static {p1}, Lcom/talkweb/twgame/net/RequestHelper;->getTwgameABTest(Ljava/util/Map;)Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    return-object p1
+-
+-    .line 65
+-    :pswitch_2
+-    iget-object p1, p0, Lcom/talkweb/twgame/net/HttpAsyncTask;->param:Ljava/lang/String;
+-
+-    invoke-static {p1}, Lcom/talkweb/twgame/net/RequestHelper;->getTwgameConfig(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    return-object p1
+-
+-    .line 63
+-    :pswitch_3
+-    iget-object p1, p0, Lcom/talkweb/twgame/net/HttpAsyncTask;->mapParam:Ljava/util/Map;
+-
+-    invoke-static {p1}, Lcom/talkweb/twgame/net/RequestHelper;->getTwgameInfo(Ljava/util/Map;)Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    return-object p1
+-
+-    .line 55
+-    :cond_0
+-    iget-object p1, p0, Lcom/talkweb/twgame/net/HttpAsyncTask;->param:Ljava/lang/String;
+-
+-    invoke-static {p1}, Lcom/talkweb/twgame/net/RequestHelper;->getTwgameFile(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    return-object p1
+-
+-    .line 53
+-    :cond_1
+-    iget-object p1, p0, Lcom/talkweb/twgame/net/HttpAsyncTask;->param:Ljava/lang/String;
+-
+-    invoke-static {p1}, Lcom/talkweb/twgame/net/RequestHelper;->getTwgameVersion(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    return-object p1
+-
+-    nop
+-
+-    :pswitch_data_0
+-    .packed-switch 0x7
+-        :pswitch_3
+-        :pswitch_2
+-        :pswitch_1
+-        :pswitch_0
+-    .end packed-switch
++    return-object v0
+ .end method
+ 
+ .method protected bridge synthetic onPostExecute(Ljava/lang/Object;)V
+--- a/smali_classes2\com\talkweb\twgame\net\HttpUrlConnectionHelper.smali
++++ b/smali_classes2\com\talkweb\twgame\net\HttpUrlConnectionHelper.smali
+@@ -30,383 +30,19 @@
+ .end method
+ 
+ .method public static sendGetRequest(Ljava/lang/String;)Ljava/lang/String;
+-    .locals 3
++    .locals 1
+ 
+-    .line 117
+-    invoke-static {p0}, Lcom/talkweb/twgame/tools/StringUtils;->isStrValid(Ljava/lang/String;)Z
+-
+-    move-result v0
+-
+-    if-nez v0, :cond_0
+-
+-    const-string v0, "sendPostRequest params is not correct"
+-
+-    .line 118
+-    invoke-static {v0}, Lcom/talkweb/twgame/tools/LogUtils;->e(Ljava/lang/String;)V
+-
+-    :cond_0
+     const/4 v0, 0x0
+-
+-    .line 122
+-    :try_start_0
+-    new-instance v1, Ljava/net/URL;
+-
+-    invoke-direct {v1, p0}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
+-
+-    .line 124
+-    invoke-virtual {v1}, Ljava/net/URL;->openConnection()Ljava/net/URLConnection;
+-
+-    move-result-object p0
+-
+-    check-cast p0, Ljava/net/HttpURLConnection;
+-
+-    .line 126
+-    sget v1, Lcom/talkweb/twgame/net/HttpUrlConnectionHelper;->CONNECTION_TIMEOUT_TIME:I
+-
+-    invoke-virtual {p0, v1}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
+-
+-    .line 128
+-    sget v1, Lcom/talkweb/twgame/net/HttpUrlConnectionHelper;->SO_TIMEOUT_TIME:I
+-
+-    invoke-virtual {p0, v1}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
+-
+-    const/4 v1, 0x1
+-
+-    .line 130
+-    invoke-virtual {p0, v1}, Ljava/net/HttpURLConnection;->setUseCaches(Z)V
+-
+-    const-string v1, "GET"
+-
+-    .line 132
+-    invoke-virtual {p0, v1}, Ljava/net/HttpURLConnection;->setRequestMethod(Ljava/lang/String;)V
+-
+-    const-string v1, "Content-Type"
+-
+-    const-string v2, "application/json"
+-
+-    .line 135
+-    invoke-virtual {p0, v1, v2}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    .line 139
+-    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->connect()V
+-
+-    .line 141
+-    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getResponseCode()I
+-
+-    move-result v1
+-
+-    const/16 v2, 0xc8
+-
+-    if-ne v1, v2, :cond_1
+-
+-    .line 144
+-    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
+-
+-    move-result-object p0
+-
+-    .line 143
+-    invoke-static {p0}, Lcom/talkweb/twgame/net/HttpUrlConnectionHelper;->streamToString(Ljava/io/InputStream;)Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    return-object p0
+-
+-    :cond_1
+-    const-string v1, "Get\u65b9\u5f0f\u8bf7\u6c42\u5931\u8d25"
+-
+-    .line 148
+-    invoke-static {v1}, Lcom/talkweb/twgame/tools/LogUtils;->i(Ljava/lang/String;)V
+-
+-    .line 152
+-    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
+-    :try_end_0
+-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+-
+-    return-object v0
+-
+-    :catch_0
+-    move-exception p0
+-
+-    .line 155
+-    invoke-virtual {p0}, Ljava/lang/Exception;->printStackTrace()V
+ 
+     return-object v0
+ .end method
+ 
+ .method public static sendPostRequest(Ljava/lang/String;Ljava/util/Map;)Ljava/lang/String;
+-    .locals 5
+-    .annotation system Ldalvik/annotation/Signature;
+-        value = {
+-            "(",
+-            "Ljava/lang/String;",
+-            "Ljava/util/Map<",
+-            "Ljava/lang/String;",
+-            "Ljava/lang/String;",
+-            ">;)",
+-            "Ljava/lang/String;"
+-        }
+-    .end annotation
++    .locals 1
+ 
+-    .line 57
+-    invoke-static {p0}, Lcom/talkweb/twgame/tools/StringUtils;->isStrValid(Ljava/lang/String;)Z
++    const/4 v0, 0x0
+ 
+-    move-result v0
+-
+-    if-eqz v0, :cond_0
+-
+-    invoke-interface {p1}, Ljava/util/Map;->isEmpty()Z
+-
+-    move-result v0
+-
+-    if-eqz v0, :cond_1
+-
+-    :cond_0
+-    const-string v0, "sendPostRequest params is not correct"
+-
+-    .line 58
+-    invoke-static {v0}, Lcom/talkweb/twgame/tools/LogUtils;->e(Ljava/lang/String;)V
+-
+-    .line 60
+-    :cond_1
+-    new-instance v0, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    .line 62
+-    :try_start_0
+-    new-instance v1, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    .line 63
+-    invoke-interface {p1}, Ljava/util/Map;->entrySet()Ljava/util/Set;
+-
+-    move-result-object p1
+-
+-    invoke-interface {p1}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+-
+-    move-result-object p1
+-
+-    :goto_0
+-    invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z
+-
+-    move-result v2
+-    :try_end_0
+-    .catch Ljava/net/MalformedURLException; {:try_start_0 .. :try_end_0} :catch_1
+-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+-
+-    const-string v3, "&"
+-
+-    if-eqz v2, :cond_2
+-
+-    :try_start_1
+-    invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+-
+-    move-result-object v2
+-
+-    check-cast v2, Ljava/util/Map$Entry;
+-
+-    .line 64
+-    invoke-interface {v2}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+-
+-    move-result-object v4
+-
+-    check-cast v4, Ljava/lang/String;
+-
+-    invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const-string v4, "="
+-
+-    .line 65
+-    invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    .line 66
+-    invoke-interface {v2}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+-
+-    move-result-object v2
+-
+-    check-cast v2, Ljava/lang/String;
+-
+-    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    .line 67
+-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    goto :goto_0
+-
+-    .line 69
+-    :cond_2
+-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->length()I
+-
+-    move-result p1
+-
+-    if-lez p1, :cond_3
+-
+-    .line 70
+-    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->lastIndexOf(Ljava/lang/String;)I
+-
+-    move-result p1
+-
+-    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->deleteCharAt(I)Ljava/lang/StringBuilder;
+-
+-    .line 72
+-    :cond_3
+-    new-instance p1, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    const-string v2, "params:"
+-
+-    invoke-virtual {p1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    invoke-static {p1}, Lcom/talkweb/twgame/tools/LogUtils;->i(Ljava/lang/String;)V
+-
+-    .line 74
+-    new-instance p1, Ljava/net/URL;
+-
+-    invoke-direct {p1, p0}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
+-
+-    .line 75
+-    invoke-virtual {p1}, Ljava/net/URL;->openConnection()Ljava/net/URLConnection;
+-
+-    move-result-object p0
+-
+-    check-cast p0, Ljava/net/HttpURLConnection;
+-
+-    const-string p1, "POST"
+-
+-    .line 76
+-    invoke-virtual {p0, p1}, Ljava/net/HttpURLConnection;->setRequestMethod(Ljava/lang/String;)V
+-
+-    const-string p1, "Accept"
+-
+-    const-string v2, "application/json"
+-
+-    .line 77
+-    invoke-virtual {p0, p1, v2}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    const/4 p1, 0x1
+-
+-    .line 79
+-    invoke-virtual {p0, p1}, Ljava/net/HttpURLConnection;->setDoInput(Z)V
+-
+-    .line 81
+-    invoke-virtual {p0, p1}, Ljava/net/HttpURLConnection;->setDoOutput(Z)V
+-
+-    .line 82
+-    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getOutputStream()Ljava/io/OutputStream;
+-
+-    move-result-object p1
+-
+-    .line 83
+-    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v1
+-
+-    invoke-virtual {v1}, Ljava/lang/String;->getBytes()[B
+-
+-    move-result-object v1
+-
+-    invoke-virtual {p1, v1}, Ljava/io/OutputStream;->write([B)V
+-
+-    .line 84
+-    invoke-virtual {p1}, Ljava/io/OutputStream;->flush()V
+-
+-    .line 85
+-    invoke-virtual {p1}, Ljava/io/OutputStream;->close()V
+-
+-    .line 89
+-    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getResponseCode()I
+-
+-    move-result p1
+-
+-    const/16 v1, 0xc8
+-
+-    if-eq p1, v1, :cond_4
+-
+-    .line 90
+-    new-instance p1, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    const-string v1, "Post\u65b9\u5f0f\u8bf7\u6c42\u5931\u8d25 code:"
+-
+-    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getResponseCode()I
+-
+-    move-result v1
+-
+-    invoke-virtual {p1, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object p1
+-
+-    invoke-static {p1}, Lcom/talkweb/twgame/tools/LogUtils;->i(Ljava/lang/String;)V
+-
+-    .line 94
+-    :cond_4
+-    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
+-
+-    move-result-object p0
+-
+-    const/16 p1, 0x400
+-
+-    new-array p1, p1, [B
+-
+-    .line 97
+-    :goto_1
+-    invoke-virtual {p0, p1}, Ljava/io/InputStream;->read([B)I
+-
+-    move-result v1
+-
+-    const/4 v2, -0x1
+-
+-    if-eq v1, v2, :cond_5
+-
+-    .line 98
+-    new-instance v2, Ljava/lang/String;
+-
+-    const/4 v3, 0x0
+-
+-    invoke-direct {v2, p1, v3, v1}, Ljava/lang/String;-><init>([BII)V
+-
+-    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-    :try_end_1
+-    .catch Ljava/net/MalformedURLException; {:try_start_1 .. :try_end_1} :catch_1
+-    .catch Ljava/io/IOException; {:try_start_1 .. :try_end_1} :catch_0
+-
+-    goto :goto_1
+-
+-    :catch_0
+-    move-exception p0
+-
+-    .line 104
+-    invoke-virtual {p0}, Ljava/io/IOException;->printStackTrace()V
+-
+-    goto :goto_2
+-
+-    :catch_1
+-    move-exception p0
+-
+-    .line 102
+-    invoke-virtual {p0}, Ljava/net/MalformedURLException;->printStackTrace()V
+-
+-    .line 107
+-    :cond_5
+-    :goto_2
+-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object p0
+-
+-    return-object p0
++    return-object v0
+ .end method
+ 
+ .method public static streamToString(Ljava/io/InputStream;)Ljava/lang/String;
+--- a/smali_classes2\com\talkweb\twgame\sdk\TwGameSDKImpl.smali
++++ b/smali_classes2\com\talkweb\twgame\sdk\TwGameSDKImpl.smali
+@@ -1599,54 +1599,7 @@
+ .end method
+ 
+ .method public static initGame(Landroid/app/Activity;Ljava/lang/String;)V
+-    .locals 2
+-
+-    .line 126
+-    sput-object p0, Lcom/talkweb/twgame/sdk/TwGameSDKImpl;->mContext:Landroid/app/Activity;
+-
+-    .line 127
+-    new-instance v0, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    const-string v1, "initGame \u63a5\u53e3 userId:"
+-
+-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    invoke-static {v0}, Lcom/talkweb/twgame/tools/LogUtils;->i(Ljava/lang/String;)V
+-
+-    .line 128
+-    new-instance v0, Ljava/lang/StringBuilder;
+-
+-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+-
+-    const-string v1, "initGame\u63a5\u53e3 userId:"
+-
+-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    invoke-static {p0, v0}, Lcom/talkweb/twgame/tools/Tools;->showToast(Landroid/app/Activity;Ljava/lang/String;)V
+-
+-    .line 129
+-    invoke-static {p0, p1}, Lcom/talkweb/twgame/sdk/TwGameSDKImpl;->initData(Landroid/app/Activity;Ljava/lang/String;)V
+-
+-    .line 130
+-    new-instance v0, Lcom/talkweb/twgame/sdk/TwGameSDKImpl$1;
+-
+-    invoke-direct {v0, p1, p0}, Lcom/talkweb/twgame/sdk/TwGameSDKImpl$1;-><init>(Ljava/lang/String;Landroid/app/Activity;)V
+-
+-    invoke-static {p0, v0}, Lcom/talkweb/twgame/Param/VersionManager;->getVersion(Landroid/content/Context;Lcom/talkweb/twgame/Param/SyncTwgameCallback;)V
++    .locals 0
+ 
+     return-void
+ .end method
+--- a/smali_classes6\com\tencent\bugly\crashreport\CrashReport.smali
++++ b/smali_classes6\com\tencent\bugly\crashreport\CrashReport.smali
+@@ -839,84 +839,25 @@
+ .end method
+ 
+ .method public static initCrashReport(Landroid/content/Context;)V
+-    .locals 1
+-
+-    if-nez p0, :cond_0
+-
+-    return-void
+-
+-    .line 65
+-    :cond_0
+-    sput-object p0, Lcom/tencent/bugly/crashreport/CrashReport;->a:Landroid/content/Context;
+-
+-    .line 66
+-    invoke-static {}, Lcom/tencent/bugly/CrashModule;->getInstance()Lcom/tencent/bugly/CrashModule;
+-
+-    move-result-object v0
+-
+-    invoke-static {v0}, Lcom/tencent/bugly/proguard/p;->a(Lcom/tencent/bugly/proguard/o;)V
+-
+-    .line 67
+-    invoke-static {p0}, Lcom/tencent/bugly/proguard/p;->a(Landroid/content/Context;)V
++    .locals 0
+ 
+     return-void
+ .end method
+ 
+ .method public static initCrashReport(Landroid/content/Context;Lcom/tencent/bugly/crashreport/CrashReport$UserStrategy;)V
+-    .locals 1
+-
+-    if-nez p0, :cond_0
+-
+-    return-void
+-
+-    .line 80
+-    :cond_0
+-    sput-object p0, Lcom/tencent/bugly/crashreport/CrashReport;->a:Landroid/content/Context;
+-
+-    .line 81
+-    invoke-static {}, Lcom/tencent/bugly/CrashModule;->getInstance()Lcom/tencent/bugly/CrashModule;
+-
+-    move-result-object v0
+-
+-    invoke-static {v0}, Lcom/tencent/bugly/proguard/p;->a(Lcom/tencent/bugly/proguard/o;)V
+-
+-    .line 82
+-    invoke-static {p0, p1}, Lcom/tencent/bugly/proguard/p;->a(Landroid/content/Context;Lcom/tencent/bugly/BuglyStrategy;)V
++    .locals 0
+ 
+     return-void
+ .end method
+ 
+ .method public static initCrashReport(Landroid/content/Context;Ljava/lang/String;Z)V
+-    .locals 1
+-
+-    const/4 v0, 0x0
+-
+-    .line 94
+-    invoke-static {p0, p1, p2, v0}, Lcom/tencent/bugly/crashreport/CrashReport;->initCrashReport(Landroid/content/Context;Ljava/lang/String;ZLcom/tencent/bugly/crashreport/CrashReport$UserStrategy;)V
++    .locals 0
+ 
+     return-void
+ .end method
+ 
+ .method public static initCrashReport(Landroid/content/Context;Ljava/lang/String;ZLcom/tencent/bugly/crashreport/CrashReport$UserStrategy;)V
+-    .locals 1
+-
+-    if-nez p0, :cond_0
+-
+-    return-void
+-
+-    .line 110
+-    :cond_0
+-    sput-object p0, Lcom/tencent/bugly/crashreport/CrashReport;->a:Landroid/content/Context;
+-
+-    .line 111
+-    invoke-static {}, Lcom/tencent/bugly/CrashModule;->getInstance()Lcom/tencent/bugly/CrashModule;
+-
+-    move-result-object v0
+-
+-    invoke-static {v0}, Lcom/tencent/bugly/proguard/p;->a(Lcom/tencent/bugly/proguard/o;)V
+-
+-    .line 112
+-    invoke-static {p0, p1, p2, p3}, Lcom/tencent/bugly/proguard/p;->a(Landroid/content/Context;Ljava/lang/String;ZLcom/tencent/bugly/BuglyStrategy;)V
++    .locals 0
+ 
+     return-void
+ .end method
