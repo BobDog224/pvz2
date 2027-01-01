@@ -31,6 +31,8 @@
 
 GitHub 普通仓库单文件限制 100 MB、Release 单资产限制 2 GB，2.5 GB 的 APK 无法作为单文件上传，因此：
 
+- Release 页面：<https://github.com/BobDog224/pvz2/releases/tag/v4.3.42-offline-v2>
+
 - Release **v4.3.42-offline-v2** 中提供两卷分卷（各 1,254,617,553 字节）与校验文件：
   - `pvz2_4.3.42_offline.apk.part1` — SHA-256 `d039f24fc1f0722f0eb1184444e6c20016263bad52eaa7db404c58218d160684`
   - `pvz2_4.3.42_offline.apk.part2` — SHA-256 `05a3005430b51476fcb13cb67853b9a735dae68133683c7866521ac962b6176b`
