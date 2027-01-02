@@ -40,8 +40,9 @@ java -jar apktool.jar b work/apktool_src -o work/base_rebuilt_final.apk
 python tools/patch_assets.py                      # 生成 work/patched_assets/twOfflinePay.xml（channelClass=BaseProxy）
 python tools/patch_force_salt.py                  # work/extracted_libs/libSrc.so -> work/patched_libs/libSrc.so
 python tools/make_payfix_lib.py                   # libSrc_payfix.so：0x4ceae44 cbz -> NOP（发奖空指针检查绕过）
+python tools/make_cloudfix2_lib.py                # libSrc_cloudfix2.so（v3）：0x2363cd8、0x2364b68 -> NOP（跳过云端清钻/清植物）
 # 若采用最终稳定性修复（跳过 TwOfflineSDK 初始化），再执行：python tools/make_stab_lib.py（见第 6 节）
-python tools/assemble_apk.py <original.apk> work/base_rebuilt_final.apk work/patched_assets/twOfflinePay.xml work/assembled.apk "lib/arm64-v8a/libSrc.so=work/patched_libs/libSrc_payfix.so" "classes7.dex=work/helper_classes.dex"
+python tools/assemble_apk.py <original.apk> work/base_rebuilt_final.apk work/patched_assets/twOfflinePay.xml work/assembled.apk "lib/arm64-v8a/libSrc.so=work/patched_libs/libSrc_cloudfix2.so" "classes7.dex=work/helper_classes.dex"
 zipalign -f -p 4 work/assembled.apk work/aligned.apk
 apksigner sign --ks <keystore> --ks-key-alias <alias> --out out/pvz2_4.3.42_offline.apk work/aligned.apk
 ```
@@ -69,3 +70,14 @@ adb install -r -t --bypass-low-target-sdk-block out/pvz2_4.3.42_offline.apk
 - 实验 A（`tools/make_stab_lib.py`）：把 `libSrc.so` 的 `0x4cffdc0`（`Native_SDKInitEnd`）改为 `ret`。崩溃率由约 2/3 降到约 1/6，但崩溃点转移到 `SDKLoginStartHook` 之后，说明根因在 TwOfflineSDK 初始化/登录回调链。
 - 实验 B / 最终方案（`tools/patch_initsdk_stub.py`）：在 smali 中把 `TWPurchase.InitializeSDK(String)` 入口改为 `return-void`，保留 `TWPurchase` 单例、`mNativeDriverPtr` 与 `FirePaymentComplete` 直通购买路径；不启动 TwOfflineSDK 的 init/login 回调链。
 - 构建时用对应版本的 `libSrc`（若采用 A）与 smali（若采用 B）重新执行第 2–4 节。最终采用方案与验收结果见 `docs/acceptance-report.md` 与 README。
+
+
+## 7. v3 云同步清档修复（必打）
+
+- 现象：v2 每次「启动→开始游戏→确定→进地图」把本地 `g` 清零、植物 `p` 清空（金币/进度不变）；v2 的 at_0204 备份 `p=[]` 由此而来。
+- 根因：V316（`S2C_ICloud_GetPlayerInfo`）成功回调应用空云端数据：`0x2363cd8` 调 `0x25543a0`（内部按 `p.g1` 调 SetGems）清钻石；`0x2364b68` 调 `0x25810dc(player, pl)` 用空植物列表覆盖本地。
+- 修复：`tools/make_cloudfix2_lib.py` 把 `0x2363cd8`、`0x2364b68` 两处 BL 改为 NOP（`1f2003d5`）；保留 V316 成功流程（可正常进图），本地钻石/植物不再被覆盖。helper 的 V316 正常成功响应即可。
+- 不要改 `GetNetworkStatus=2`：实测改成 0 会弹离线提示且点开始被拦回标题，无法进游戏；V316 外层 `r=1` 虽保数据但点确定退回标题；V205 `m/s=true` 弹本地/云端对比且选本地后仍会发 V316 清档——均弃用。
+- helper 最终版必须移除 override 读取（`tools/cleanup_helper_final.py` 清理 `readOverride`/`OVERRIDE_DIR`/`ERR:` 等）；最终 dex 不应含 `stub_override`。
+- 构建顺序：`patch_force_salt.py` → `make_payfix_lib.py` → `make_cloudfix2_lib.py` → 用 `libSrc_cloudfix2.so` 组装；`patch_initsdk_stub.py` 等稳定性实验脚本仅作记录，不要用于最终包。
+- 最终 APK：大小 2,509,235,106；SHA-256 `f9cbf6590056fb9008dd255d8fd8c525473cf5f7a8896e33591783b9b9aa5fff`；包内 helper SHA `569aee85…`、libSrc SHA `f655faf8…`。
